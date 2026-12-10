@@ -28,6 +28,8 @@ PAGES = ["index.html", "creators/index.html", "api/index.html", "apply/index.htm
 # test_interest_flow.py for the wording that must not come back).
 API_IN_DESIGN = "Challenge Management API is in design"
 API_NOT_AVAILABLE = "not yet available"
+# The sentence both footer notices carry (prelaunch and live).
+FOOTER_API = "Challenge Management API is in design and is not yet available"
 
 # What the creator page may only say once the network is approved.
 CREATORS_OPEN = "US LIVE creator applications open"
@@ -83,6 +85,9 @@ def main():
     for page in ("index.html", "api/index.html"):
         ok &= check(f"{page}: says the API is not yet available",
                     API_NOT_AVAILABLE in pages[page])
+    for page, html in pages.items():
+        ok &= check(f"{page}: footer says the API is in design",
+                    FOOTER_API in html[html.index("<footer"):])
     creators = pages["creators/index.html"]
     ok &= check("creators: discloses the application is in review", IN_REVIEW in creators)
     for claim in (CREATORS_OPEN, CREATORS_NETWORK, CREATORS_CHANNEL, CREATORS_KEYS,
@@ -109,6 +114,9 @@ def main():
     for page in ("index.html", "api/index.html"):
         ok &= check(f"{page}: approval does not make the API available",
                     API_NOT_AVAILABLE in pages[page])
+    for page, html in pages.items():
+        ok &= check(f"{page}: footer says the API is in design",
+                    FOOTER_API in html[html.index("<footer"):])
     creators = pages["creators/index.html"]
     ok &= check("creators: applications open", CREATORS_OPEN in creators)
     ok &= check("creators: no in-review note", IN_REVIEW not in creators)

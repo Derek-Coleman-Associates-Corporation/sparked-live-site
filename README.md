@@ -105,7 +105,10 @@ key", "v1 Preview", "sandbox credentials" and `sk_live_` keys.
 
 `index_body()`, `api_body()` and `build_openapi_spec()` therefore describe the API as
 planned, and `test_interest_flow.py` fails the build if the availability wording
-returns. Before changing that:
+returns. The header brand line ("CREATOR NETWORK") and the footer notice are on every
+page and follow the same rule: no "AI social platform" or "software platform" wording,
+and both footer notices (prelaunch and live) say the API is in design. Before changing
+that:
 
 - a public endpoint must answer at the published base URL,
 - there must be a real way to issue and revoke keys,
