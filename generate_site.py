@@ -282,7 +282,7 @@ def page(slug, title, description, body, legal=False, lang="en", territory=False
 <meta property="og:url" content="{html.escape(canonical)}">
 <style>{CSS}</style>{ga_snippet()}</head><body>
 <a class="skip-link" href="#main">{c['skip']}</a>
-<header class="site"><div class="wrap"><a class="brand" href="{u('/')}">Sparked <span>Live</span><small>AI SOCIAL PLATFORM</small></a>
+<header class="site"><div class="wrap"><a class="brand" href="{u('/')}">Sparked <span>Live</span><small>CREATOR NETWORK</small></a>
 <nav aria-label="{c['home']}"><a href="{u('/creators/')}">{c['creators']}</a><a href="{u('/api/')}">{c['api']}</a><a href="{u('/apply/')}">{c['apply']}</a><a href="{u('/shop/')}">Shop</a><a href="{u('/international/')}">{c['international']}</a><a href="{u('/managers/')}">{c['managers']}</a><a class="nav-contact" href="{contact_url}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a class="nav-contact" href="{TIKTOK_PROFILE}" target="_blank" rel="noopener noreferrer" aria-label="TikTok @sparkedlive">TikTok ↗</a></nav></div></header>
 <main id="main" class="wrap{' legal' if legal else ''}">{body}</main>
 <footer class="site"><div class="wrap"><div class="fnav"><a href="{u('/')}">{c['home']}</a><a href="{u('/creators/')}">{c['creators']}</a><a href="{u('/api/')}">{c['api']}</a><a href="{u('/apply/')}">{c['apply']}</a><a href="{u('/international/')}">{c['international']}</a><a href="{u('/managers/')}">{c['managers']}</a><a href="{u('/privacy/')}">{c['privacy']}</a><a href="{u('/terms/')}">{c['terms']}</a></div>
@@ -298,17 +298,25 @@ def page(slug, title, description, body, legal=False, lang="en", territory=False
 # The affiliation notice is the single most important compliance string on the
 # site. Pre-launch we are an independent applicant; only after LIVE Backstage
 # approval may we describe ourselves as a partner network.
+#
+# The notice and the header brand line appear on every page, so they describe
+# what exists: a creator network, and a Challenge Management API that is in
+# design (see the note above CHALLENGE_EXAMPLE). From 2026-11-25 to 2026-12-10
+# they read "AI SOCIAL PLATFORM" and "an independent AI social media software
+# platform ... In addition to its software and Challenge API", which presented
+# the API as a product. test_interest_flow.py fails the build if that returns.
 DISCLAIMER = (
-    "Sparked Live is an independent AI social media software platform and creator "
-    "network and is not affiliated with, endorsed by, or sponsored by TikTok or "
-    "Kick.com. TikTok and Kick.com are trademarks of their respective owners."
+    "Sparked Live is an independent creator network and is not affiliated with, "
+    "endorsed by, or sponsored by TikTok or Kick.com. The Sparked Live Challenge "
+    "Management API is in design and is not yet available. TikTok and Kick.com "
+    "are trademarks of their respective owners."
 ) if not LIVE else (
-    "Sparked Live is an independent AI social media software platform operated by "
-    "Derek Coleman & Associates Inc. In addition to its software and Challenge API, "
+    "Sparked Live is operated by Derek Coleman & Associates Inc. "
     "Sparked Live Network is operating as a TikTok LIVE Creator Network partner "
     "in the United States only. This does not establish Shop, international, or "
-    "Kick.com approval or affiliation. TikTok and Kick.com are trademarks of their "
-    "respective owners."
+    "Kick.com approval or affiliation. The Sparked Live Challenge Management API "
+    "is in design and is not yet available. TikTok and Kick.com are trademarks of "
+    "their respective owners."
 )
 
 # The Challenge Management API is IN DESIGN. On 2026-12-10 nothing served it:

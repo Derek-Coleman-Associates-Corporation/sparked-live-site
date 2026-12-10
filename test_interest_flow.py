@@ -101,6 +101,22 @@ class InterestFlow(unittest.TestCase):
         self.assertIn('draft', spec['info']['version'])
         self.assertIn('Not live', spec['servers'][0]['description'])
 
+    def test_header_and_footer_do_not_present_software_as_a_product(self):
+        # The brand line and the footer notice are on every page. Until the
+        # Challenge Management API exists (see the test above) they must not
+        # call Sparked Live an AI or software platform.
+        for name, source in self.pages.items():
+            self.assertIn('<small>CREATOR NETWORK</small>', source, name)
+            lowered = source.lower()
+            for phrase in ('ai social', 'software platform', 'its software and challenge api'):
+                self.assertNotIn(phrase, lowered, (name, phrase))
+        # Pages that carry the general notice also state the API's status.
+        # (The UK, Brazil and Mexico pages carry their own territory notice.)
+        for slug in ('', 'creators', 'api', 'apply', 'managers', 'privacy', 'terms'):
+            source = self.pages[(slug + '/' if slug else '') + 'index.html']
+            footer = source[source.index('<footer'):]
+            self.assertIn('Challenge Management API is in design and is not yet available', footer, slug)
+
     def test_localized_private_drafts_and_contact_destination(self):
         for slug, lang, country in [('uk', 'en', 'UK'), ('brazil', 'pt-BR', 'BR'), ('mexico', 'es-MX', 'MX')]:
             source = self.pages[slug + '/index.html']
