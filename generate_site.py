@@ -71,7 +71,7 @@ COMPANY = "Derek Coleman & Associates Inc., trading as Sparked Live Network"
 EMAIL = "derek@sparkedlive.com"
 API_EMAIL = "api@sparkedlive.com"
 ADDRESS = "1800 JFK Blvd, Suite 300, PMB 92814, Philadelphia, PA 19103"
-UPDATED = "November 25, 2026"
+UPDATED = "December 9, 2026"
 
 OUT = Path(__file__).parent / "dist"
 
@@ -581,16 +581,16 @@ def privacy_body():
 <h1>Privacy Policy</h1>
 <p class="lede">Last updated %(updated)s</p>
 
-<p>%(company)s ("we", "us") operates this site, the Sparked Live AI social media
-and Challenge Management API platform, and a creator network for live streamers.
-This policy explains what we collect and why. We keep it short because our
+<p>%(company)s ("we", "us") operates this site and a creator network for live
+streamers, and is designing the Sparked Live Challenge Management API, which is not
+yet available. This policy explains what we collect and why. We keep it short because our
 practice is genuinely simple.</p>
 
 <h2>What we collect</h2>
-<p><strong>API developers and platform users.</strong> When you request API access or use
-the Sparked Live Challenge Management API alongside TikTok or Kick.com, we collect your
-business contact information, API configuration metadata, authorized challenge events,
-and webhook delivery logs necessary to operate and secure the service.</p>
+<p><strong>People who ask about the Challenge Management API.</strong> The API is in
+design and is not yet available, so it collects nothing. If you email us about it, we
+keep your contact details and what you tell us so that we can reply. We will update
+this policy before the API collects any information.</p>
 <p><strong>Applicants and creators.</strong> When you apply, you give us your TikTok
 or Kick.com handle, contact details, and information about your streaming activity. If you join our
 roster we also keep the records needed to manage the relationship &mdash; performance
@@ -658,7 +658,8 @@ def terms_body():
 <h2>This site</h2>
 <p>This website is operated by %(company)s. By using it you agree
 to these terms. The content here is provided for information about the Sparked Live
-AI social media platform, Challenge Management API, and creator network.</p>
+creator network and about the Challenge Management API we are designing, which is not
+yet available.</p>
 
 <h2>What this site is not</h2>
 <p>Nothing on this site is an offer of employment, a guarantee of earnings, or a promise
