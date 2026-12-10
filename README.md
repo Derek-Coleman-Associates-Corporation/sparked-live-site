@@ -89,6 +89,12 @@ now fails the build if they drift:
   diamonds, so never write that a creator receives 100% of what viewers spend. Never
   publish what TikTok pays networks (confidential).
 
+- **Benefits:** the list on `/creators/` (zero cut, account protection, computer
+  streaming setup, PK battles, 1-on-1 coaching) is the pitch the site carried from July
+  to November 2026. Anything TikTok controls (unbans, stream keys, placement) is written
+  as a request we make, with the decision stated as TikTok's. Never offer gifts, money
+  or perks for joining.
+
 ## Challenge API claims — it is in design until an endpoint exists
 
 On 2026-12-10 nothing served the Challenge Management API: `api.sparkedlive.com` had

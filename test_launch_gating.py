@@ -33,6 +33,8 @@ API_NOT_AVAILABLE = "not yet available"
 CREATORS_OPEN = "US LIVE creator applications open"
 CREATORS_NETWORK = "is a US creator network for TikTok LIVE"
 CREATORS_CHANNEL = "our network support channel"
+CREATORS_KEYS = "through our partner channel"
+CREATORS_REVIEWED = "Applications are reviewed by a person"
 
 
 def build(pages_to_read=PAGES, **env):
@@ -83,7 +85,8 @@ def main():
                     API_NOT_AVAILABLE in pages[page])
     creators = pages["creators/index.html"]
     ok &= check("creators: discloses the application is in review", IN_REVIEW in creators)
-    for claim in (CREATORS_OPEN, CREATORS_NETWORK, CREATORS_CHANNEL):
+    for claim in (CREATORS_OPEN, CREATORS_NETWORK, CREATORS_CHANNEL, CREATORS_KEYS,
+                  CREATORS_REVIEWED):
         ok &= check(f"creators: no '{claim}' before approval", claim not in creators)
 
     print("\nNETWORK_STATUS=live WITHOUT approval degrades to prelaunch")
@@ -109,6 +112,8 @@ def main():
     creators = pages["creators/index.html"]
     ok &= check("creators: applications open", CREATORS_OPEN in creators)
     ok &= check("creators: no in-review note", IN_REVIEW not in creators)
+    for claim in (CREATORS_CHANNEL, CREATORS_KEYS, CREATORS_REVIEWED):
+        ok &= check(f"creators: '{claim}' shown once approved", claim in creators)
 
     print("\napproval alone (still prelaunch) does not go live")
     pages, _ = build(BACKSTAGE_APPROVAL="2026-09-01 approved")

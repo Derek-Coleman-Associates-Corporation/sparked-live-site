@@ -215,8 +215,9 @@ h1{font-size:clamp(2.2rem,5.4vw,4.2rem);max-width:17ch;letter-spacing:-.045em;li
 .creator-callout a{font-weight:700;white-space:nowrap}
 .coaching-panel ul.check{margin:0}.coaching-panel ul.check li:last-child{border:0}
 .money-flow{max-width:760px}
-.grid.pairs{grid-template-columns:repeat(2,1fr)}
-@media(max-width:640px){.grid.pairs{grid-template-columns:1fr}}
+ul.benefits{max-width:820px}ul.benefits li{padding-top:13px;padding-bottom:13px}
+.card p.big{font-size:2.6rem;font-weight:800;color:var(--accent);line-height:1;margin:0 0 14px;letter-spacing:-.03em}
+.closing p{max-width:60ch;color:var(--muted)}
 .code-block{margin:18px 0 0}
 .code-block figcaption{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .code-block pre{color-scheme:dark;margin:0;padding:16px 18px;border-radius:10px;background:#0d1116;color:#e9eef4;accent-color:#55dbe0;border:1px solid #252d36;overflow-x:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;tab-size:2}
@@ -357,7 +358,7 @@ def index_body():
 <p class="fine">Challenge API in design · US LIVE creator information · International interest</p></div>
 <aside class="coaching-panel"><p class="eyebrow">Challenge Management API · in design</p><h2>The planned shape of one API call.</h2><div class="pill-row"><span class="pill">Design draft</span><span class="pill">Not yet available</span></div>
 <figure class="code-block"><figcaption id="home-api-caption">Draft of a planned request. It does not work today.</figcaption><pre role="region" aria-labelledby="home-api-caption" tabindex="0"><code class="language-http">{CHALLENGE_EXAMPLE}</code></pre></figure></aside></section>
-<div class="note creator-callout"><strong>Are you a LIVE creator?</strong> Everything about joining the Sparked LIVE network is on one page: what you get, what it costs, what we ask and how to apply. <a href="{u('/creators/')}">Go to the creator page →</a></div>
+<div class="note creator-callout"><strong>Are you a LIVE creator?</strong> 0% network cut, no joining fee, computer streaming setup, PK battle matchups and 1-on-1 coaching. <a href="{u('/creators/')}">See what you get and how to apply →</a></div>
 {status}
 <div class="value-strip"><p><strong>Challenge API</strong><span>In design, not yet available</span></p><p><strong>Planned networks</strong><span>TikTok &amp; Kick.com, no integration yet</span></p><p><strong>0% network cut</strong><span>Creators keep native platform payouts</span></p></div>
 <p class="fine">Sparked Live is independent and does not take a cut of creators’ LIVE gifts. TikTok’s and Kick.com’s own rules, payouts, and platform terms apply. Earnings and platform outcomes are not guaranteed.</p>
@@ -420,13 +421,24 @@ def creators_body():
       * money: 0% is Sparked's cut. TikTok takes its own share at conversion,
         so never write that a creator receives 100% of what viewers spend.
     Never state how much TikTok pays networks (confidential).
+
+    The benefits list is the pitch the site carried from July to November 2026
+    (zero cut, account protection, computer streaming setup, PK battles, 1-on-1
+    coaching). Anything TikTok controls (unbans, stream keys, placement) is
+    described as a request we make, never as a result. Never offer gifts, money
+    or perks for joining: that is inducement under TikTok's network terms.
     """
     question = html.escape(wa("Hi Sparked Live, I am a creator and I have a question about joining."))
     if LIVE:
         badge = "US LIVE creator applications open"
-        intro = "Sparked Live Network is a US creator network for TikTok LIVE."
+        intro = "Sparked Live Network is a US creator network for TikTok LIVE, built from the gifting side of the screen. We take 0% of your LIVE gifts and charge nothing to join."
         status = ""
-        account_card = "If a stream or account is flagged, we can file and escalate it through our network support channel and keep you updated. The outcome is TikTok’s decision."
+        benefits = """<li><strong>Zero-cut earnings.</strong> We deduct $0 from your gifts, ever. What reaches your account is yours.</li>
+<li><strong>Account protection.</strong> When a false strike or ban hits, a real person works your case through our network support channel. We file, escalate and keep you updated. Outcomes are TikTok’s call; the advocacy is ours.</li>
+<li><strong>Computer streaming setup (Windows or Mac).</strong> Going LIVE from a computer instead of your phone gets you sharper video, on-screen alerts and graphics. We request a stream key for you through our partner channel, then set you up end to end in OBS Studio (Open Broadcaster Software), the free streaming program most creators use, with overlays, alerts and gift-triggered effects. TikTok decides who gets a key.</li>
+<li><strong>PK battles and matchmaking.</strong> A PK (player knockout) battle is a head-to-head LIVE match: you and another creator side by side, with viewers sending gifts to pick the winner. We organize matches against partners at your level, a fast way to put your stream in front of an audience that has never seen you.</li>
+<li><strong>1-on-1 growth coaching.</strong> Stream structure, hook timing, gift-goal design, schedule strategy and a monthly walk through your numbers.</li>"""
+        ready = "Applications are reviewed by a person, and you will get a real reply, not a template. Never streamed from a computer, never done a PK battle? That is fine. That is what we are here to teach you."
         join = f"""<ol class="steps"><li><strong>Apply on TikTok.</strong> Our application page links to TikTok’s official form. It takes about two minutes and needs no invitation code.</li><li><strong>We talk.</strong> A person reads every application. We discuss your content, your schedule and the support you want.</li><li><strong>You accept inside TikTok.</strong> If it is a fit, the invitation arrives in the TikTok app. Applying does not enroll you, and you can decline.</li></ol>
 <a class="btn" href="{u('/apply/')}#us-live">Apply to join</a><a class="btn alt" href="{u('/invitation-code/')}">See the application walkthrough</a>"""
         key_help = " We can request one for you and help you set up once it is granted."
@@ -434,23 +446,33 @@ def creators_body():
         real = "Network invitations arrive through TikTok’s own system inside the app."
     else:
         badge = "US LIVE founding-creator interest"
-        intro = "Sparked Live Network is building a US creator network for TikTok LIVE."
+        intro = "Sparked Live Network is building a US creator network for TikTok LIVE, from the gifting side of the screen. Our network cut will be 0% of your LIVE gifts, with nothing to pay to join."
         status = '<div class="note">Our TikTok LIVE Backstage network application is in review. We are gathering interest while approval is pending, and we will tell you where it stands when you write to us.</div>'
-        account_card = "Talk through how to respond when a stream or account needs attention. Platform outcomes cannot be guaranteed."
+        benefits = """<li><strong>Zero-cut earnings.</strong> Sparked’s network cut is zero. What reaches your account is yours.</li>
+<li><strong>Help when something goes wrong.</strong> Talk through how to respond when a stream or account needs attention. Platform outcomes cannot be guaranteed.</li>
+<li><strong>Computer streaming setup (Windows or Mac).</strong> Guidance on going LIVE from a computer with OBS Studio (Open Broadcaster Software), the free streaming program most creators use: overlays, alerts, sound and lighting. TikTok controls access to stream keys.</li>
+<li><strong>PK battles and matchmaking.</strong> A PK (player knockout) battle is a head-to-head LIVE match: you and another creator side by side, with viewers sending gifts to pick the winner. We help you plan matches with creators at your level.</li>
+<li><strong>1-on-1 growth coaching.</strong> Stream structure, hook timing, gift-goal design and schedule strategy.</li>"""
+        ready = "Write to us and a person will reply, not a template. Never streamed from a computer, never done a PK battle? That is fine. That is what we are here to teach you."
         join = f"""<p>Our network application is in review, so we are not sending invitations yet. Tell us you are interested and we will explain the next step once approval is confirmed.</p>
 <a class="btn" href="{question}" target="_blank" rel="noopener noreferrer">Register interest on WhatsApp</a><a class="btn alt" href="{u('/apply/')}">See the application routes</a>"""
         key_help = ""
         unban = ""
         real = "Any network invitation would arrive through TikTok’s own system inside the app."
     return f"""<section class="hero home-hero"><div><span class="badge">{badge}</span>
-<h1>Your LIVE.<br>Your next level.</h1><p class="lede">{intro} You keep your LIVE gifts. We bring practical coaching, help with your setup and a person to talk to.</p>
+<h1>Your LIVE.<br>Your next level.</h1><p class="lede">{intro} You get computer streaming setup, battle matchups, 1-on-1 coaching and a person in your corner.</p>
 <a class="btn" href="{u('/apply/')}">Apply to join</a><a class="btn alt" href="{question}" target="_blank" rel="noopener noreferrer">Ask a question on WhatsApp</a>
 <p class="fine">For creators aged 18 or older who live in the United States.</p></div>
-<aside class="coaching-panel"><p class="eyebrow">At a glance</p><h2>What joining means</h2><ul class="check"><li><strong>0% network cut</strong> of your LIVE gifts</li><li><strong>No joining fee</strong> and nothing to buy</li><li><strong>Coaching and setup help</strong> from a person</li><li><strong>No password, ever.</strong> We never ask for it</li></ul></aside></section>
+<aside class="coaching-panel"><p class="eyebrow">At a glance</p><h2>What joining means</h2><ul class="check"><li><strong>0% network cut</strong> of your LIVE gifts</li><li><strong>No joining fee</strong> and nothing to buy</li><li><strong>Computer streaming setup</strong> in OBS Studio</li><li><strong>PK battle matchups</strong> at your level</li><li><strong>1-on-1 coaching</strong> from a real person</li></ul></aside></section>
 {status}
 <div class="note">Outside the US? This page covers the US LIVE network only. See <a href="{u('/international/')}">UK, Brazil and Mexico interest</a>. Shop has its <a href="{u('/shop/')}">own inquiry route</a>.</div>
+<h2 id="benefits">Why creators join Sparked</h2>
+<div class="grid"><article class="card"><p class="big">0%</p><h3>Our cut of your gifts</h3><p>Not a reduced cut. Not a tiered cut. Zero.</p></article><article class="card"><p class="big">$0</p><h3>To join</h3><p>No joining fee, no subscription, no starter package.</p></article><article class="card"><p class="big">1:1</p><h3>A real person</h3><p>A dedicated person, not a Discord role.</p></article></div>
+<section class="founder"><p class="eyebrow">Why a gifter, not a manager</p><h2>Built from the viewer’s side of LIVE.</h2><p>Every network says it helps you grow. Here is what is different about us: Derek Coleman built his side of TikTok LIVE as a gifter. We have watched thousands of hours of LIVE from the viewer’s seat and know, concretely, what makes someone send a gift at minute forty of a stream, and what makes them close the app. That is the knowledge we hand our creators.</p><a href="{TIKTOK_PROFILE}" target="_blank" rel="noopener noreferrer">Meet Sparked on TikTok ↗</a></section>
 <h2 id="what-you-get">What you get</h2>
-<div class="grid pairs"><article class="card"><span class="eyebrow">01 / Your stream</span><h3>Coaching you can use</h3><p>Work on your opening, stream format, audience interaction and schedule. Build habits you can maintain.</p></article><article class="card"><span class="eyebrow">02 / Your setup</span><h3>Help with your setup</h3><p>Guidance on OBS Studio (Open Broadcaster Software), sound, lighting, overlays and streaming from a computer. TikTok controls access to features and stream keys.</p></article><article class="card"><span class="eyebrow">03 / Your matches</span><h3>Battles and collaborations</h3><p>Plan LIVE matches and collaborations with creators at your level, and how to prepare for them.</p></article><article class="card"><span class="eyebrow">04 / Your account</span><h3>Someone in your corner</h3><p>{account_card}</p></article></div>
+<ul class="check benefits">
+{benefits}
+</ul>
 <h2 id="cost">What it costs</h2>
 <p>Nothing. Sparked takes 0% of your LIVE gifts and charges no joining fee. This is how the money moves:</p>
 <ol class="steps money-flow"><li><strong>You go LIVE and viewers send gifts.</strong></li><li><strong>Gifts convert to diamonds on your account.</strong> TikTok takes its own share at this step and pays you directly under its rewards rules.</li><li><strong>Sparked takes none of it.</strong> What reaches your account is yours.</li><li><strong>TikTok pays creator networks separately,</strong> from its own program, based on how the whole roster performs. It does not come out of your gifts.</li></ol>
@@ -466,7 +488,6 @@ def creators_body():
 <p class="fine">TikTok’s current rules and your agreement govern the process, and TikTok can change its rules. Ask us about any of this before you accept an invitation.</p>
 <h2 id="never">What we will never do</h2>
 <ul class="no"><li><strong>Ask for your password or a verification code.</strong> Not us, and not anyone working with us.</li><li><strong>Charge you.</strong> No joining fee, no subscription, no starter package.</li><li><strong>Promise unbans, reach, feature placement or earnings.</strong> Those depend on TikTok and on your stream.</li><li><strong>Pull you out of a network you already belong to.</strong></li></ul>
-<section class="founder"><p class="eyebrow">Meet the founder</p><h2>Built from the viewer’s side of LIVE.</h2><p>Derek Coleman founded Sparked after spending time on TikTok LIVE as a gifter. That perspective shapes our approach: understand why people stay, help creators find a repeatable format, and make support easy to reach.</p><a href="{TIKTOK_PROFILE}" target="_blank" rel="noopener noreferrer">Meet Sparked on TikTok ↗</a></section>
 <section aria-labelledby="faq-heading"><h2 id="faq-heading">Questions creators ask</h2>
 <details name="faq"><summary>Do you really take nothing from my gifts?</summary><p>Yes. Sparked’s network cut is zero. TikTok takes its own share when gifts convert to diamonds, before anything reaches you. That is TikTok, not us. This is not an earnings guarantee.</p></details>
 <details name="faq"><summary>What is the catch? Why is it free?</summary><p>TikTok pays creator networks separately, from its own program, based on how the whole roster performs, not out of your gifts. We do well only when our creators do. If anyone asks you for a cut of your diamonds or a joining fee in our name, it is not us.</p></details>
@@ -478,7 +499,7 @@ def creators_body():
 <details name="faq"><summary>How do I know a message is really from Sparked?</summary><p>{real} Our WhatsApp is {PHONE} and our TikTok account is <a href="{TIKTOK_PROFILE}" target="_blank" rel="noopener noreferrer">@sparkedlive</a>. Nobody from Sparked will ask you for a password, a verification code or money. If a message looks wrong, <a href="{question}" target="_blank" rel="noopener noreferrer">ask us directly</a>.</p></details></section>
 <h2 id="glossary">Words you will hear</h2>
 <div class="grid"><article class="card"><h3>Gifts and diamonds</h3><p>Viewers send gifts during your LIVE. Gifts convert to diamonds on your account, and TikTok pays you for diamonds under its rewards rules.</p></article><article class="card"><h3>LIVE match (battle)</h3><p>A head-to-head LIVE with another creator, side by side, where viewers send gifts to decide the winner. Some creators call it a PK (player knockout) battle.</p></article><article class="card"><h3>Creator network</h3><p>A company that supports LIVE creators under TikTok’s Creator Network program. Many people say “agency”.</p></article><article class="card"><h3>OBS Studio</h3><p>Open Broadcaster Software: the free program most creators use to stream from a computer, with overlays and alerts.</p></article><article class="card"><h3>Stream key</h3><p>A code from TikTok that lets a computer broadcast to your account. TikTok decides who gets one.</p></article><article class="card"><h3>Valid LIVE day</h3><p>A day when you were LIVE for at least 60 minutes in one session. Shorter sessions do not count as a valid day.</p></article></div>
-<section class="closing"><h2>Questions first? Ask a person.</h2><a class="btn" href="{u('/apply/')}">Apply to join</a><a class="btn alt" href="{question}" target="_blank" rel="noopener noreferrer">Message Sparked on WhatsApp</a></section>"""
+<section class="closing"><h2>Ready?</h2><p>{ready}</p><a class="btn" href="{u('/apply/')}">Apply to join</a><a class="btn alt" href="{question}" target="_blank" rel="noopener noreferrer">Message Sparked on WhatsApp</a></section>"""
 
 
 def apply_body():
