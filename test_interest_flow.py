@@ -51,6 +51,12 @@ class InterestFlow(unittest.TestCase):
         self.assertIn('href="/apply/">Apply to join', creators)
         self.assertIn('0% network cut', creators)
         self.assertIn('No joining fee', creators)
+        # The benefits pitch, with what TikTok controls stated as TikTok's call.
+        for benefit in ['Zero-cut earnings', 'Account protection', 'Computer streaming setup',
+                        'PK battles and matchmaking', '1-on-1 growth coaching',
+                        'Outcomes are TikTok’s call', 'TikTok decides who gets a key']:
+            self.assertIn(benefit, creators)
+        self.assertIn('PK battle matchups and 1-on-1 coaching', home)
         # The three facts this site has had wrong before (see creators_body).
         self.assertIn('First 15 days:', creators)
         self.assertIn('about 8 days a month', creators)
