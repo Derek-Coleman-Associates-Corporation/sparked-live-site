@@ -438,9 +438,10 @@ def creators_body():
 <li><strong>Computer streaming setup (Windows or Mac).</strong> Going LIVE from a computer instead of your phone gets you sharper video, on-screen alerts and graphics. We request a stream key for you through our partner channel, then set you up end to end in OBS Studio (Open Broadcaster Software), the free streaming program most creators use, with overlays, alerts and gift-triggered effects. TikTok decides who gets a key.</li>
 <li><strong>PK battles and matchmaking.</strong> A PK (player knockout) battle is a head-to-head LIVE match: you and another creator side by side, with viewers sending gifts to pick the winner. We organize matches against partners at your level, a fast way to put your stream in front of an audience that has never seen you.</li>
 <li><strong>1-on-1 growth coaching.</strong> Stream structure, hook timing, gift-goal design, schedule strategy and a monthly walk through your numbers.</li>"""
+        apply_cta = f'<a class="btn" href="{html.escape(APPLY_LINK)}" target="_blank" rel="noopener noreferrer">Apply to join</a>'
         ready = "Applications are reviewed by a person, and you will get a real reply, not a template. Never streamed from a computer, never done a PK battle? That is fine. That is what we are here to teach you."
-        join = f"""<ol class="steps"><li><strong>Apply on TikTok.</strong> Our application page links to TikTok’s official form. It takes about two minutes and needs no invitation code.</li><li><strong>We talk.</strong> A person reads every application. We discuss your content, your schedule and the support you want.</li><li><strong>You accept inside TikTok.</strong> If it is a fit, the invitation arrives in the TikTok app. Applying does not enroll you, and you can decline.</li></ol>
-<a class="btn" href="{u('/apply/')}#us-live">Apply to join</a><a class="btn alt" href="{u('/invitation-code/')}">See the application walkthrough</a>"""
+        join = f"""<ol class="steps"><li><strong>Apply on TikTok.</strong> Tap Apply to join to open TikTok’s official application form directly. It takes about two minutes and needs no invitation code.</li><li><strong>We talk.</strong> A person reads every application. We discuss your content, your schedule and the support you want.</li><li><strong>You accept inside TikTok.</strong> If it is a fit, the invitation arrives in the TikTok app. Applying does not enroll you, and you can decline.</li></ol>
+{apply_cta}<a class="btn alt" href="{u('/invitation-code/')}">See the application walkthrough</a>"""
         key_help = " We can request one for you and help you set up once it is granted."
         unban = """<details name="faq"><summary>Can you get my account unbanned?</summary><p>We can file and escalate a case through our network support channel and stay on it until there is an answer. We cannot promise an outcome, because that decision is TikTok’s.</p></details>"""
         real = "Network invitations arrive through TikTok’s own system inside the app."
@@ -453,6 +454,8 @@ def creators_body():
 <li><strong>Computer streaming setup (Windows or Mac).</strong> Guidance on going LIVE from a computer with OBS Studio (Open Broadcaster Software), the free streaming program most creators use: overlays, alerts, sound and lighting. TikTok controls access to stream keys.</li>
 <li><strong>PK battles and matchmaking.</strong> A PK (player knockout) battle is a head-to-head LIVE match: you and another creator side by side, with viewers sending gifts to pick the winner. We help you plan matches with creators at your level.</li>
 <li><strong>1-on-1 growth coaching.</strong> Stream structure, hook timing, gift-goal design and schedule strategy.</li>"""
+        apply_url = u('/apply/')
+        apply_cta = f'<a class="btn" href="{apply_url}">Apply to join</a>'
         ready = "Write to us and a person will reply, not a template. Never streamed from a computer, never done a PK battle? That is fine. That is what we are here to teach you."
         join = f"""<p>Our network application is in review, so we are not sending invitations yet. Tell us you are interested and we will explain the next step once approval is confirmed.</p>
 <a class="btn" href="{question}" target="_blank" rel="noopener noreferrer">Register interest on WhatsApp</a><a class="btn alt" href="{u('/apply/')}">See the application routes</a>"""
@@ -461,7 +464,7 @@ def creators_body():
         real = "Any network invitation would arrive through TikTok’s own system inside the app."
     return f"""<section class="hero home-hero"><div><span class="badge">{badge}</span>
 <h1>Your LIVE.<br>Your next level.</h1><p class="lede">{intro} You get computer streaming setup, battle matchups, 1-on-1 coaching and a person in your corner.</p>
-<a class="btn" href="{u('/apply/')}">Apply to join</a><a class="btn alt" href="{question}" target="_blank" rel="noopener noreferrer">Ask a question on WhatsApp</a>
+{apply_cta}<a class="btn alt" href="{question}" target="_blank" rel="noopener noreferrer">Ask a question on WhatsApp</a>
 <p class="fine">For creators aged 18 or older who live in the United States.</p></div>
 <aside class="coaching-panel"><p class="eyebrow">At a glance</p><h2>What joining means</h2><ul class="check"><li><strong>0% network cut</strong> of your LIVE gifts</li><li><strong>No joining fee</strong> and nothing to buy</li><li><strong>Computer streaming setup</strong> in OBS Studio</li><li><strong>PK battle matchups</strong> at your level</li><li><strong>1-on-1 coaching</strong> from a real person</li></ul></aside></section>
 {status}
@@ -499,7 +502,7 @@ def creators_body():
 <details name="faq"><summary>How do I know a message is really from Sparked?</summary><p>{real} Our WhatsApp is {PHONE} and our TikTok account is <a href="{TIKTOK_PROFILE}" target="_blank" rel="noopener noreferrer">@sparkedlive</a>. Nobody from Sparked will ask you for a password, a verification code or money. If a message looks wrong, <a href="{question}" target="_blank" rel="noopener noreferrer">ask us directly</a>.</p></details></section>
 <h2 id="glossary">Words you will hear</h2>
 <div class="grid"><article class="card"><h3>Gifts and diamonds</h3><p>Viewers send gifts during your LIVE. Gifts convert to diamonds on your account, and TikTok pays you for diamonds under its rewards rules.</p></article><article class="card"><h3>LIVE match (battle)</h3><p>A head-to-head LIVE with another creator, side by side, where viewers send gifts to decide the winner. Some creators call it a PK (player knockout) battle.</p></article><article class="card"><h3>Creator network</h3><p>A company that supports LIVE creators under TikTok’s Creator Network program. Many people say “agency”.</p></article><article class="card"><h3>OBS Studio</h3><p>Open Broadcaster Software: the free program most creators use to stream from a computer, with overlays and alerts.</p></article><article class="card"><h3>Stream key</h3><p>A code from TikTok that lets a computer broadcast to your account. TikTok decides who gets one.</p></article><article class="card"><h3>Valid LIVE day</h3><p>A day when you were LIVE for at least 60 minutes in one session. Shorter sessions do not count as a valid day.</p></article></div>
-<section class="closing"><h2>Ready?</h2><p>{ready}</p><a class="btn" href="{u('/apply/')}">Apply to join</a><a class="btn alt" href="{question}" target="_blank" rel="noopener noreferrer">Message Sparked on WhatsApp</a></section>"""
+<section class="closing"><h2>Ready?</h2><p>{ready}</p>{apply_cta}<a class="btn alt" href="{question}" target="_blank" rel="noopener noreferrer">Message Sparked on WhatsApp</a></section>"""
 
 
 def apply_body():

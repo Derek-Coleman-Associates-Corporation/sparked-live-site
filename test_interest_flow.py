@@ -48,7 +48,8 @@ class InterestFlow(unittest.TestCase):
         home = self.pages['index.html']
         self.assertIn('Are you a LIVE creator?', home)
         creators = self.pages['creators/index.html']
-        self.assertIn('href="/apply/">Apply to join', creators)
+        self.assertIn('href="https://www.tiktok.com/t/ZTAynpxHM/" target="_blank" rel="noopener noreferrer">Apply to join</a>', creators)
+        self.assertNotIn('href="https://www.tiktok.com/@sparkedlive">Apply to join', creators)
         self.assertIn('0% network cut', creators)
         self.assertIn('No joining fee', creators)
         # The benefits pitch, with what TikTok controls stated as TikTok's call.
@@ -66,8 +67,10 @@ class InterestFlow(unittest.TestCase):
         for stale in ['any time', '7+ valid', '15+ total', '100% of your diamonds',
                       'guaranteed unban', 'incentive pool']:
             self.assertNotIn(stale, lowered)
-        # The US TikTok application link stays on /apply/ only.
-        self.assertNotIn('https://www.tiktok.com/t/ZTAynpxHM/', creators)
+        # US LIVE /creators/ "Apply to join" CTAs go directly to TikTok's official
+        # US LIVE application link while US is the only live region (see BACKLOG.md
+        # to restore multi-region /apply/ routing once UK/MX/BR regions launch).
+        self.assertEqual(creators.count('href="https://www.tiktok.com/t/ZTAynpxHM/"'), 3)
         # No percentage but Sparked's own 0%: what TikTok pays networks is confidential.
         body = creators.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertEqual(set(re.findall(r'(\d+)\s?%(?![0-9A-Fa-f]{2})', body)), {'0'})
