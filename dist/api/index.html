@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<title>Challenge Management API — Sparked Live</title><meta name="description" content="Explore the Sparked Live Challenge Management REST API, webhooks, and AI scoring workflows built to work alongside TikTok and Kick.com.">
-<link rel="canonical" href="https://sparkedlive.com/api/"><meta property="og:title" content="Challenge Management API — Sparked Live">
-<meta property="og:description" content="Explore the Sparked Live Challenge Management REST API, webhooks, and AI scoring workflows built to work alongside TikTok and Kick.com."><meta property="og:type" content="website">
+<title>Challenge Management API (in design) — Sparked Live</title><meta name="description" content="The Sparked Live Challenge Management API is in design: planned REST endpoints, webhooks and scoring for live creator challenges. It is not yet available.">
+<link rel="canonical" href="https://sparkedlive.com/api/"><meta property="og:title" content="Challenge Management API (in design) — Sparked Live">
+<meta property="og:description" content="The Sparked Live Challenge Management API is in design: planned REST endpoints, webhooks and scoring for live creator challenges. It is not yet available."><meta property="og:type" content="website">
 <meta property="og:url" content="https://sparkedlive.com/api/">
 <style>
 :root{color-scheme:light dark;--bg:#ffffff;--fg:#14181d;--muted:#5b6570;--card:#f6f8fa;--accent:#e8355a;
@@ -186,30 +186,31 @@ main{overflow-wrap:anywhere}section[id],h2[id]{scroll-margin-top:120px}
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/">Sparked <span>Live</span><small>AI SOCIAL PLATFORM</small></a>
 <nav aria-label="Home"><a href="/creators/">Creators</a><a href="/api/">Challenge API</a><a href="/apply/">Apply</a><a href="/shop/">Shop</a><a href="/international/">International</a><a href="/managers/">Work with us</a><a class="nav-contact" href="https://wa.me/13053179940?text=Hi+Sparked+Live%2C+I%27d+like+to+learn+more." target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a class="nav-contact" href="https://www.tiktok.com/@sparkedlive" target="_blank" rel="noopener noreferrer" aria-label="TikTok @sparkedlive">TikTok ↗</a></nav></div></header>
-<main id="main" class="wrap"><section class="hero"><span class="badge">Developer Platform · v1 Preview</span><h1>One API to orchestrate<br>live creator challenges.</h1><p class="lede">Sparked Live provides an AI-powered Challenge Management API that works ancillary to major live social networks including TikTok and Kick.com—standardizing challenge rules, real-time scoring, moderation, and webhooks.</p>
-<a class="btn" href="mailto:api@sparkedlive.com?subject=Sparked%20Live%20Challenge%20API%20Early%20Access">Request API key</a><a class="btn alt" href="#endpoints">View core endpoints</a><a class="btn alt" href="/api/openapi.json">OpenAPI 3.1 spec (JSON)</a></section>
-<div class="note"><strong>Ancillary software architecture:</strong> Sparked Live integrates alongside TikTok and Kick.com through authorized webhooks, OAuth-scoped data, and creator-approved connectors. We never ask for platform passwords and do not represent or act on behalf of Kick.com or TikTok.</div>
-<div class="grid"><article class="card"><span class="eyebrow">01 / Unified Model</span><h2>Cross-network challenge schema</h2><p>Define duration, milestone thresholds, participant rosters, and settlement criteria once—then run synchronized live challenges across TikTok and Kick.com streams.</p></article><article class="card"><span class="eyebrow">02 / AI Verification</span><h2>Automated event scoring &amp; safety</h2><p>AI pipelines parse stream events, score goal progress, flag duplicate or anomalous submissions, and generate concise creator &amp; community recap summaries.</p></article><article class="card"><span class="eyebrow">03 / Event-Driven</span><h2>Real-time webhooks &amp; overlays</h2><p>Push verified state changes to OBS browser overlays, Discord bots, mobile apps, or creator dashboards via HMAC-signed HTTPS webhooks.</p></article></div>
-<h2 id="endpoints">Core REST endpoints</h2>
-<p>Base URL: <code class="inline-code">https://api.sparkedlive.com/v1</code> · Authentication: Bearer API key (<code class="inline-code">Authorization: Bearer sk_live_...</code>)</p>
+<main id="main" class="wrap"><section class="hero"><span class="badge">Challenge Management API · In design</span><h1>A planned API for<br>live creator challenges.</h1><p class="lede">Sparked Live is designing a Challenge Management API: a planned REST and webhook service for challenge rules, scoring, moderation and leaderboards on live networks such as TikTok and Kick.com. This page describes the design. Nothing on it can be called yet.</p>
+<a class="btn" href="mailto:api@sparkedlive.com?subject=Sparked%20Live%20Challenge%20API%20interest">Register interest by email</a><a class="btn alt" href="#endpoints">View planned endpoints</a><a class="btn alt" href="/api/openapi.json">Draft OpenAPI 3.1 file (JSON)</a></section>
+<div class="note"><strong>Status: in design, not yet available.</strong> There is no public endpoint: the planned address <code class="inline-code">api.sparkedlive.com</code> does not resolve yet. No API keys are issued and there is no sandbox. Sparked Live has no integration with TikTok or Kick.com today, and neither company has reviewed, approved or endorsed this project. The endpoint names, fields and events below are a draft and may change.</div>
+<div class="grid"><article class="card"><span class="eyebrow">01 / Planned model</span><h2>Cross-network challenge schema</h2><p>The design defines duration, milestone thresholds, participant rosters and settlement criteria once, so that one schema can describe a challenge on TikTok, on Kick.com, or on both.</p></article><article class="card"><span class="eyebrow">02 / Planned scoring</span><h2>Automated event scoring &amp; safety</h2><p>The plan is to score milestone events against the challenge rules, flag duplicate or anomalous submissions, and write short recaps with an AI model. None of this runs as a service today.</p></article><article class="card"><span class="eyebrow">03 / Planned events</span><h2>Webhooks &amp; overlays</h2><p>HMAC-signed HTTPS webhooks are planned so that OBS browser overlays, Discord bots, mobile apps and creator dashboards can react to verified state changes.</p></article></div>
+<h2 id="endpoints">Planned REST endpoints (draft)</h2>
+<p>Planned base URL: <code class="inline-code">https://api.sparkedlive.com/v1</code> (not live) · Planned authentication: a Bearer API key. No keys exist yet.</p>
 <div tabindex="0" role="region" aria-labelledby="api-endpoints-caption" class="table-wrapper">
 <table class="api-table">
-<caption id="api-endpoints-caption">Sparked Live Challenge Management API v1 core endpoints</caption>
-<thead><tr><th scope="col">Method &amp; Endpoint</th><th scope="col">Purpose</th><th scope="col">Supported Networks</th></tr></thead>
+<caption id="api-endpoints-caption">Sparked Live Challenge Management API: planned v1 endpoints (draft, not live)</caption>
+<thead><tr><th scope="col">Method &amp; Endpoint</th><th scope="col">Planned purpose</th><th scope="col">Planned networks</th></tr></thead>
 <tbody>
-<tr><th scope="row"><code>POST /v1/challenges</code></th><td>Create and configure a live challenge with timing, scoring rules, and AI moderation flags.</td><td>TikTok, Kick.com, Multi-network</td></tr>
+<tr><th scope="row"><code>POST /v1/challenges</code></th><td>Create and configure a live challenge with timing, scoring rules, and moderation flags.</td><td>TikTok, Kick.com, Multi-network</td></tr>
 <tr><th scope="row"><code>GET /v1/challenges/{id}</code></th><td>Fetch current challenge metadata, active status, participant counts, and normalized metrics.</td><td>TikTok, Kick.com</td></tr>
 <tr><th scope="row"><code>POST /v1/challenges/{id}/participants</code></th><td>Enroll authorized creator handles or community teams into an active challenge session.</td><td>TikTok, Kick.com</td></tr>
-<tr><th scope="row"><code>POST /v1/challenges/{id}/events</code></th><td>Ingest live stream milestones and trigger AI validation against configured challenge rules.</td><td>TikTok, Kick.com, Custom overlays</td></tr>
-<tr><th scope="row"><code>GET /v1/challenges/{id}/leaderboard</code></th><td>Return real-time ranked standings, verified progress percentages, and AI stream highlights.</td><td>Cross-network unified</td></tr>
+<tr><th scope="row"><code>POST /v1/challenges/{id}/events</code></th><td>Ingest live stream milestones and check them against the configured challenge rules.</td><td>TikTok, Kick.com, Custom overlays</td></tr>
+<tr><th scope="row"><code>GET /v1/challenges/{id}/leaderboard</code></th><td>Return ranked standings, verified progress, and a recap of the stream.</td><td>Cross-network unified</td></tr>
 <tr><th scope="row"><code>POST /v1/webhooks</code></th><td>Register signed callback URLs for <code class="inline-code">challenge.started</code>, <code class="inline-code">milestone.verified</code>, and <code class="inline-code">challenge.completed</code>.</td><td>All events</td></tr>
 </tbody>
 </table>
 </div>
-<h2 id="examples">Request &amp; webhook examples</h2>
+<h2 id="examples">Draft request &amp; webhook examples</h2>
+<p>These show the planned shape of a request and of a webhook payload. They are illustrations with made-up values, not working calls.</p>
 <div class="grid">
-<figure class="code-block"><figcaption id="api-create-caption">Create a cross-network challenge</figcaption><pre role="region" aria-labelledby="api-create-caption" tabindex="0"><code class="language-http">POST https://api.sparkedlive.com/v1/challenges
-Authorization: Bearer sk_live_sparked_...
+<figure class="code-block"><figcaption id="api-create-caption">Draft request: create a cross-network challenge</figcaption><pre role="region" aria-labelledby="api-create-caption" tabindex="0"><code class="language-http">POST https://api.sparkedlive.com/v1/challenges
+Authorization: Bearer YOUR_API_KEY
 Content-Type: application/json
 
 {
@@ -222,7 +223,7 @@ Content-Type: application/json
   },
   &quot;webhook_url&quot;: &quot;https://app.example.com/webhooks/sparked&quot;
 }</code></pre></figure>
-<figure class="code-block"><figcaption id="api-webhook-caption">AI-verified milestone webhook payload</figcaption><pre role="region" aria-labelledby="api-webhook-caption" tabindex="0"><code class="language-json">{
+<figure class="code-block"><figcaption id="api-webhook-caption">Draft webhook payload: verified milestone</figcaption><pre role="region" aria-labelledby="api-webhook-caption" tabindex="0"><code class="language-json">{
   &quot;event&quot;: &quot;challenge.milestone.verified&quot;,
   &quot;challenge_id&quot;: &quot;chl_01JFK92814&quot;,
   &quot;network&quot;: &quot;kick&quot;,
@@ -235,14 +236,15 @@ Content-Type: application/json
   &quot;timestamp&quot;: &quot;2026-11-25T20:15:00Z&quot;
 }</code></pre></figure>
 </div>
-<h2 id="ai-architecture">AI capabilities under the hood</h2>
+<h2 id="ai-architecture">What the design aims for</h2>
+<p>These are design goals, not shipped features.</p>
 <ul class="check">
-<li><strong>Normalized telemetry across networks:</strong> Harmonizes disparate live engagement and challenge events from TikTok and Kick.com into a single schema.</li>
-<li><strong>AI rule verification &amp; anomaly detection:</strong> Evaluates challenge milestones in near real time and flags inconsistent or abusive inputs before leaderboard updates.</li>
-<li><strong>Automated creator recaps:</strong> Summarizes challenge performance, peak moments, and audience participation for post-stream review.</li>
-<li><strong>Privacy-first authorization:</strong> Operates only on data explicitly authorized by creators or developers; disconnect or revoke API keys at any time.</li>
+<li><strong>Normalized events across networks:</strong> One schema for live engagement and challenge events from TikTok and Kick.com.</li>
+<li><strong>Rule verification &amp; anomaly flags:</strong> Check challenge milestones in near real time and flag inconsistent or abusive inputs before the leaderboard updates.</li>
+<li><strong>Automated creator recaps:</strong> AI-written summaries of challenge performance, peak moments, and audience participation for post-stream review.</li>
+<li><strong>Creator-authorized data only:</strong> Use only data that creators or developers have explicitly authorized, through each network’s official access where one is offered, and never ask for platform passwords.</li>
 </ul>
-<section class="closing"><h2>Ready to integrate Sparked Live?</h2><p>Contact our engineering team at <a href="mailto:api@sparkedlive.com">api@sparkedlive.com</a> or <a href="mailto:derek@sparkedlive.com">derek@sparkedlive.com</a> for sandbox credentials, technical architecture walkthroughs, or partner integrations.</p><a class="btn" href="mailto:api@sparkedlive.com?subject=Sparked%20Live%20Challenge%20API%20Early%20Access">Request developer access</a><a class="btn alt" href="/creators/">Information for creators</a></section></main>
+<section class="closing"><h2>Want to follow the design?</h2><p>Email <a href="mailto:api@sparkedlive.com">api@sparkedlive.com</a> or <a href="mailto:derek@sparkedlive.com">derek@sparkedlive.com</a> to tell us what you would build, or to hear when there is something to test. There is no sandbox and there are no API keys to request yet.</p><a class="btn" href="mailto:api@sparkedlive.com?subject=Sparked%20Live%20Challenge%20API%20interest">Register interest by email</a><a class="btn alt" href="/creators/">Information for creators</a></section></main>
 <footer class="site"><div class="wrap"><div class="fnav"><a href="/">Home</a><a href="/creators/">Creators</a><a href="/api/">Challenge API</a><a href="/apply/">Apply</a><a href="/international/">International</a><a href="/managers/">Work with us</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 <p><a href="mailto:derek@sparkedlive.com">derek@sparkedlive.com</a> · <a href="mailto:api@sparkedlive.com">api@sparkedlive.com</a> · <a href="https://wa.me/13053179940?text=Hi+Sparked+Live%2C+I%27d+like+to+learn+more." target="_blank" rel="noopener noreferrer">WhatsApp +1 305-317-9940</a> · <a href="https://www.tiktok.com/@sparkedlive" target="_blank" rel="noopener noreferrer">TikTok @sparkedlive</a></p>
 <p>&copy; 2026 Derek Coleman &amp; Associates Inc., trading as Sparked Live Network · 1800 JFK Blvd, Suite 300, PMB 92814, Philadelphia, PA 19103</p><p>Sparked Live is an independent AI social media software platform operated by Derek Coleman & Associates Inc. In addition to its software and Challenge API, Sparked Live Network is operating as a TikTok LIVE Creator Network partner in the United States only. This does not establish Shop, international, or Kick.com approval or affiliation. TikTok and Kick.com are trademarks of their respective owners.</p><p>UK, Brazil and Mexico: expressions of interest only. LIVE and Shop approvals are separate.</p>

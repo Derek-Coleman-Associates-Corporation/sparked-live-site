@@ -12,9 +12,9 @@ private `sparked-live-network` repo — never copy them here.
 
 | Path | Purpose |
 |---|---|
-| `/` | Home — AI social platform and Challenge API positioning (since 2026-11-25), with a pointer to `/creators/` |
+| `/` | Home — Challenge Management API **in design** (positioning since 2026-11-25), with a pointer to `/creators/` |
 | `/creators/` | **Everything for US LIVE creators on one page** — what they get, what it costs, what we ask, how to join, leaving a network, FAQ, glossary |
-| `/api/` | Challenge Management API overview; `/api/openapi.json` is the OpenAPI 3.1 file |
+| `/api/` | Challenge Management API **design** page (planned, not available); `/api/openapi.json` is the draft OpenAPI 3.1 file |
 | `/apply/` | How to apply and what happens next |
 | `/international/` | UK, Brazil and Mexico interest hub |
 | `/uk/` | UK LIVE/Shop interest, English |
@@ -88,6 +88,23 @@ now fails the build if they drift:
 - **Money:** 0% is Sparked's cut only. TikTok takes its own share when gifts convert to
   diamonds, so never write that a creator receives 100% of what viewers spend. Never
   publish what TikTok pays networks (confidential).
+
+## Challenge API claims — it is in design until an endpoint exists
+
+On 2026-12-10 nothing served the Challenge Management API: `api.sparkedlive.com` had
+no DNS record, no repository implemented the endpoints, no cloud resource hosted them,
+nothing existed that could issue an API key, and there was no TikTok or Kick.com
+integration. From 2026-11-25 until this was corrected the site offered "Request API
+key", "v1 Preview", "sandbox credentials" and `sk_live_` keys.
+
+`index_body()`, `api_body()` and `build_openapi_spec()` therefore describe the API as
+planned, and `test_interest_flow.py` fails the build if the availability wording
+returns. Before changing that:
+
+- a public endpoint must answer at the published base URL,
+- there must be a real way to issue and revoke keys,
+- any sentence naming TikTok or Kick.com as integrated needs that network's own
+  approval on record (a developer app, an agreement), not a plan.
 
 ## Contact and international boundaries
 

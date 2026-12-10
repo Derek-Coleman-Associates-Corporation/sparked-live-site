@@ -66,6 +66,35 @@ class InterestFlow(unittest.TestCase):
         body = creators.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertEqual(set(re.findall(r'(\d+)\s?%(?![0-9A-Fa-f]{2})', body)), {'0'})
 
+    def test_challenge_api_is_described_as_in_design(self):
+        # Nothing serves the Challenge Management API yet (no DNS record for
+        # api.sparkedlive.com, no backend, no keys, no TikTok or Kick.com
+        # integration: checked 2026-12-10). Remove these checks only together
+        # with evidence that a public endpoint exists.
+        home = self.pages['index.html']
+        api = self.pages['api/index.html']
+        for name, source in (('home', home), ('api', api)):
+            self.assertIn('in design', source, name)
+            self.assertIn('not yet available', source, name)
+        self.assertIn('no TikTok or Kick.com integration exists today', home)
+        self.assertIn('Status: in design, not yet available.', api)
+        self.assertIn('No API keys are issued and there is no sandbox.', api)
+        self.assertIn('has no integration with TikTok or Kick.com today', api)
+        self.assertIn('Planned REST endpoints (draft)', api)
+        built, _ = build(pages_to_read=STATIC_JSON)
+        spec_text = built['api/openapi.json']
+        offers = ['Request API key', 'Request API access', 'Request developer access',
+                  'sk_live', 'v1 Preview', 'sandbox credentials', 'authorized integrations',
+                  'OAuth-scoped', 'Developer Platform', 'engineering team']
+        for name, source in list(self.pages.items()) + [('openapi.json', spec_text)]:
+            for offer in offers:
+                self.assertNotIn(offer, source, (name, offer))
+        spec = json.loads(spec_text)
+        self.assertIn('design draft', spec['info']['title'])
+        self.assertIn('not yet available', spec['info']['description'])
+        self.assertIn('draft', spec['info']['version'])
+        self.assertIn('Not live', spec['servers'][0]['description'])
+
     def test_localized_private_drafts_and_contact_destination(self):
         for slug, lang, country in [('uk', 'en', 'UK'), ('brazil', 'pt-BR', 'BR'), ('mexico', 'es-MX', 'MX')]:
             source = self.pages[slug + '/index.html']
