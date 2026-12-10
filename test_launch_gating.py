@@ -21,8 +21,13 @@ PARTNER_CLAIM = "operating as a TikTok LIVE Creator Network partner"
 DISCLAIMER = "not affiliated with, endorsed by, or sponsored by TikTok"
 IN_REVIEW = "network application is in review"
 
-PAGES = ["index.html", "api/index.html", "apply/index.html", "managers/index.html",
-         "privacy/index.html", "terms/index.html"]
+PAGES = ["index.html", "creators/index.html", "api/index.html", "apply/index.html",
+         "managers/index.html", "privacy/index.html", "terms/index.html"]
+
+# What the creator page may only say once the network is approved.
+CREATORS_OPEN = "US LIVE creator applications open"
+CREATORS_NETWORK = "is a US creator network for TikTok LIVE"
+CREATORS_CHANNEL = "our network support channel"
 
 
 def build(pages_to_read=PAGES, **env):
@@ -66,6 +71,10 @@ def main():
         ok &= check(f"{page}: no partnership claim", PARTNER_CLAIM not in html)
     ok &= check("index: discloses the application is in review",
                 IN_REVIEW in pages["index.html"])
+    creators = pages["creators/index.html"]
+    ok &= check("creators: discloses the application is in review", IN_REVIEW in creators)
+    for claim in (CREATORS_OPEN, CREATORS_NETWORK, CREATORS_CHANNEL):
+        ok &= check(f"creators: no '{claim}' before approval", claim not in creators)
 
     print("\nNETWORK_STATUS=live WITHOUT approval degrades to prelaunch")
     pages, stdout = build(NETWORK_STATUS="live")
@@ -75,6 +84,8 @@ def main():
         ok &= check(f"{page}: disclaimer retained", DISCLAIMER in html)
     ok &= check("build annotates the blocked claim",
                 "Live claim blocked" in stdout, stdout)
+    ok &= check("creators: applications not shown as open",
+                CREATORS_OPEN not in pages["creators/index.html"])
 
     print("\nNETWORK_STATUS=live WITH approval renders live copy")
     pages, _ = build(NETWORK_STATUS="live",
@@ -82,6 +93,9 @@ def main():
     ok &= check("index: partnership claim present",
                 PARTNER_CLAIM in pages["index.html"])
     ok &= check("index: disclaimer removed", DISCLAIMER not in pages["index.html"])
+    creators = pages["creators/index.html"]
+    ok &= check("creators: applications open", CREATORS_OPEN in creators)
+    ok &= check("creators: no in-review note", IN_REVIEW not in creators)
 
     print("\napproval alone (still prelaunch) does not go live")
     pages, _ = build(BACKSTAGE_APPROVAL="2026-09-01 approved")

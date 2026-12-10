@@ -12,7 +12,9 @@ private `sparked-live-network` repo — never copy them here.
 
 | Path | Purpose |
 |---|---|
-| `/` | Creator landing page — value props, requirements, FAQ |
+| `/` | Home — AI social platform and Challenge API positioning (since 2026-11-25), with a pointer to `/creators/` |
+| `/creators/` | **Everything for US LIVE creators on one page** — what they get, what it costs, what we ask, how to join, leaving a network, FAQ, glossary |
+| `/api/` | Challenge Management API overview; `/api/openapi.json` is the OpenAPI 3.1 file |
 | `/apply/` | How to apply and what happens next |
 | `/international/` | UK, Brazil and Mexico interest hub |
 | `/uk/` | UK LIVE/Shop interest, English |
@@ -71,6 +73,21 @@ The landing copy derives from `recruitment/tikfinity-registry-profile.md` in the
 private repo. Keep the two consistent: same claims, same guardrails. In
 particular, TikTok-controlled outcomes (unbans, stream keys, feature placement)
 are always described as advocacy we perform, never as results we guarantee.
+
+## Creator page facts — keep these exact
+
+`creators_body()` in `generate_site.py` mirrors `recruitment/outreach-scripts.md` in the
+private repo. Three facts have been wrong on this site before; `test_interest_flow.py`
+now fails the build if they drift:
+
+- **Leaving a network:** free for the first 15 days, then by the network's agreement
+  (7 days to answer, one request per 30 days), then TikTok's own resolution. Never
+  "leave any time" (TikTok changed the rule on 2026-10-29).
+- **Activity we ask for:** about 8 days and 20 hours a month, 60 minutes or more per
+  session. Not 7 days / 15 hours.
+- **Money:** 0% is Sparked's cut only. TikTok takes its own share when gifts convert to
+  diamonds, so never write that a creator receives 100% of what viewers spend. Never
+  publish what TikTok pays networks (confidential).
 
 ## Contact and international boundaries
 
