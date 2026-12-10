@@ -2,7 +2,8 @@
 """Static site generator for Sparked Live Network.
 
 Zero dependencies, stdlib only — emits a complete static site into dist/:
-creator landing page, apply page, privacy policy, terms, 404, sitemap, robots.
+landing page, creator page (/creators/), apply page, privacy policy, terms, 404,
+sitemap, robots.
 
 Launch gating
 -------------
@@ -180,6 +181,7 @@ h1{font-size:clamp(2.2rem,5.4vw,4.2rem);max-width:17ch;letter-spacing:-.045em;li
 .hero .lede{max-width:47em;margin-top:22px}
 .home-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:44px;align-items:center}
 .home-hero h1{max-width:13ch}
+.home-hero>*,.grid>*{min-width:0}
 .home-hero .lede{font-size:1.1rem}
 .coaching-panel{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--accent);border-radius:14px;padding:26px}
 .coaching-panel h2{margin:12px 0 20px;font-size:1.6rem;line-height:1.3}
@@ -209,6 +211,12 @@ h1{font-size:clamp(2.2rem,5.4vw,4.2rem);max-width:17ch;letter-spacing:-.045em;li
 .message-review{border:1px solid var(--accent2);padding:18px;border-radius:10px;margin-top:24px;background:var(--bg)}
 .message-review h3{margin-top:0}.message-review textarea{font-size:.9rem}
 .country-nav{margin-top:38px;font-size:.87rem}
+.creator-callout{border-left-color:var(--accent);color:var(--fg);font-size:1rem}
+.creator-callout a{font-weight:700;white-space:nowrap}
+.coaching-panel ul.check{margin:0}.coaching-panel ul.check li:last-child{border:0}
+.money-flow{max-width:760px}
+.grid.pairs{grid-template-columns:repeat(2,1fr)}
+@media(max-width:640px){.grid.pairs{grid-template-columns:1fr}}
 .code-block{margin:18px 0 0}
 .code-block figcaption{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .code-block pre{color-scheme:dark;margin:0;padding:16px 18px;border-radius:10px;background:#0d1116;color:#e9eef4;accent-color:#55dbe0;border:1px solid #252d36;overflow-x:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;tab-size:2}
@@ -274,9 +282,9 @@ def page(slug, title, description, body, legal=False, lang="en", territory=False
 <style>{CSS}</style>{ga_snippet()}</head><body>
 <a class="skip-link" href="#main">{c['skip']}</a>
 <header class="site"><div class="wrap"><a class="brand" href="{u('/')}">Sparked <span>Live</span><small>AI SOCIAL PLATFORM</small></a>
-<nav aria-label="{c['home']}"><a href="{u('/api/')}">{c['api']}</a><a href="{u('/apply/')}">{c['apply']}</a><a href="{u('/shop/')}">Shop</a><a href="{u('/international/')}">{c['international']}</a><a href="{u('/managers/')}">{c['managers']}</a><a class="nav-contact" href="{contact_url}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a class="nav-contact" href="{TIKTOK_PROFILE}" target="_blank" rel="noopener noreferrer" aria-label="TikTok @sparkedlive">TikTok ↗</a></nav></div></header>
+<nav aria-label="{c['home']}"><a href="{u('/creators/')}">{c['creators']}</a><a href="{u('/api/')}">{c['api']}</a><a href="{u('/apply/')}">{c['apply']}</a><a href="{u('/shop/')}">Shop</a><a href="{u('/international/')}">{c['international']}</a><a href="{u('/managers/')}">{c['managers']}</a><a class="nav-contact" href="{contact_url}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a class="nav-contact" href="{TIKTOK_PROFILE}" target="_blank" rel="noopener noreferrer" aria-label="TikTok @sparkedlive">TikTok ↗</a></nav></div></header>
 <main id="main" class="wrap{' legal' if legal else ''}">{body}</main>
-<footer class="site"><div class="wrap"><div class="fnav"><a href="{u('/')}">{c['home']}</a><a href="{u('/api/')}">{c['api']}</a><a href="{u('/apply/')}">{c['apply']}</a><a href="{u('/international/')}">{c['international']}</a><a href="{u('/managers/')}">{c['managers']}</a><a href="{u('/privacy/')}">{c['privacy']}</a><a href="{u('/terms/')}">{c['terms']}</a></div>
+<footer class="site"><div class="wrap"><div class="fnav"><a href="{u('/')}">{c['home']}</a><a href="{u('/creators/')}">{c['creators']}</a><a href="{u('/api/')}">{c['api']}</a><a href="{u('/apply/')}">{c['apply']}</a><a href="{u('/international/')}">{c['international']}</a><a href="{u('/managers/')}">{c['managers']}</a><a href="{u('/privacy/')}">{c['privacy']}</a><a href="{u('/terms/')}">{c['terms']}</a></div>
 <p><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="mailto:{API_EMAIL}">{API_EMAIL}</a> · <a href="{contact_url}" target="_blank" rel="noopener noreferrer">WhatsApp {PHONE}</a> · <a href="{TIKTOK_PROFILE}" target="_blank" rel="noopener noreferrer">TikTok @sparkedlive</a></p>
 <p>&copy; 2026 {html.escape(COMPANY)} · {html.escape(ADDRESS)}</p><p>{footer_notice}</p><p>{c['footer_status']}</p>
 </div></footer></body></html>"""
@@ -340,13 +348,14 @@ def index_body():
 <p class="fine">REST &amp; Webhook API for TikTok &amp; Kick.com · US LIVE creator support · International interest</p></div>
 <aside class="coaching-panel"><p class="eyebrow">Challenge Management API</p><h2>Launch &amp; track challenges with one API call.</h2><div class="pill-row"><span class="pill">TikTok LIVE</span><span class="pill">Kick.com</span><span class="pill">AI Scoring</span><span class="pill">Webhooks</span></div>
 <figure class="code-block"><figcaption id="home-api-caption">Example: Create a multi-network live challenge</figcaption><pre role="region" aria-labelledby="home-api-caption" tabindex="0"><code class="language-http">{CHALLENGE_EXAMPLE}</code></pre></figure></aside></section>
+<div class="note creator-callout"><strong>Are you a LIVE creator?</strong> Everything about joining the Sparked LIVE network is on one page: what you get, what it costs, what we ask and how to apply. <a href="{u('/creators/')}">Go to the creator page →</a></div>
 {status}
 <div class="value-strip"><p><strong>Cross-network API</strong><span>Works ancillary with TikTok &amp; Kick.com</span></p><p><strong>AI challenge engine</strong><span>Automated tracking, scoring &amp; safety</span></p><p><strong>0% network cut</strong><span>Creators keep native platform payouts</span></p></div>
 <p class="fine">Sparked Live builds independent software and does not take a cut of creators’ LIVE gifts. TikTok’s and Kick.com’s own rules, payouts, and platform terms apply. Earnings and platform outcomes are not guaranteed.</p>
 <h2 id="platform">AI social infrastructure built alongside major live networks</h2>
 <div class="grid"><article class="card"><span class="eyebrow">01 / Challenge API</span><h3>Programmatic challenge lifecycles</h3><p>Create, schedule, update, and settle creator challenges across TikTok and Kick.com through versioned REST endpoints, scoped API keys, and signed real-time webhooks.</p></article><article class="card"><span class="eyebrow">02 / AI Orchestration</span><h3>Automated scoring &amp; stream intelligence</h3><p>AI workflows normalize live event telemetry, verify milestone completions, generate stream recaps, and flag anomalous entries without manual spreadsheet tracking.</p></article><article class="card"><span class="eyebrow">03 / Ancillary Layer</span><h3>Keep your native audience &amp; accounts</h3><p>Sparked Live works alongside TikTok and Kick.com using authorized integrations—creators retain ownership of their channels, payouts, and credentials.</p></article></div>
 <section class="founder"><p class="eyebrow">About the company</p><h2>Software engineered from inside live creator communities.</h2><p>Operated by Delaware C-Corporation Derek Coleman &amp; Associates Inc. in Philadelphia, PA, Sparked Live started from firsthand experience inside live creator rooms and evolved into an AI-driven challenge automation and creator-operations platform spanning TikTok and Kick.com.</p><p><a href="{u('/api/')}">Read the Challenge API overview →</a> · <a href="mailto:{API_EMAIL}">Request developer access</a> · <a href="{TIKTOK_PROFILE}" target="_blank" rel="noopener noreferrer">Meet Sparked on TikTok ↗</a></p></section>
-<h2 id="what-you-get">Choose your path</h2><div class="grid"><article class="card"><h3>Challenge Management API</h3><p>Review REST endpoints, webhook events, and AI verification workflows for TikTok and Kick.com challenge apps.</p><a class="text-link" href="{u('/api/')}">View API docs →</a></article><article class="card"><h3>US LIVE creators</h3><p>Explore creator streaming tools, practical onboarding, and TikTok’s official LIVE application flow.</p><a class="text-link" href="{u('/apply/')}">Explore LIVE →</a></article><article class="card"><h3>Shop &amp; brand partners</h3><p>Discuss product content, affiliate workflows, and Shop opportunities with separate eligibility and terms.</p><a class="text-link" href="{u('/shop/')}">Discuss Shop →</a></article><article class="card"><h3>Managers and recruiters</h3><p>Share your creator operations experience, regional availability, and proposed scope.</p><a class="text-link" href="{u('/managers/')}">Work with Sparked →</a></article></div>
+<h2 id="what-you-get">Choose your path</h2><div class="grid"><article class="card"><h3>Challenge Management API</h3><p>Review REST endpoints, webhook events, and AI verification workflows for TikTok and Kick.com challenge apps.</p><a class="text-link" href="{u('/api/')}">View API docs →</a></article><article class="card"><h3>US LIVE creators</h3><p>See what the Sparked LIVE network offers, what it costs, what we ask and how to apply through TikTok’s official flow.</p><a class="text-link" href="{u('/creators/')}">Creator information →</a></article><article class="card"><h3>Shop &amp; brand partners</h3><p>Discuss product content, affiliate workflows, and Shop opportunities with separate eligibility and terms.</p><a class="text-link" href="{u('/shop/')}">Discuss Shop →</a></article><article class="card"><h3>Managers and recruiters</h3><p>Share your creator operations experience, regional availability, and proposed scope.</p><a class="text-link" href="{u('/managers/')}">Work with Sparked →</a></article></div>
 <h2>International creator expansion</h2><p>UK, Brazil and Mexico: expressions of interest only while local operations and program approvals are assessed.</p>{market_cards(u)}
 <section aria-labelledby="faq-heading"><h2 id="faq-heading">Frequently asked questions</h2><details name="faq"><summary>How does Sparked Live work with TikTok and Kick.com?</summary><p>Sparked Live is an independent AI social media platform and developer API that operates ancillary to major streaming networks such as TikTok and Kick.com. Users connect through authorized workflows to automate challenge creation, progress tracking, leaderboards, and post-stream analytics without sharing account passwords.</p></details><details name="faq"><summary>Who is the Challenge Management API built for?</summary><p>Independent creators, multi-stream communities, interactive overlay builders, and brand-challenge organizers who want one consistent API to manage rules, milestones, AI verification, and webhooks across TikTok and Kick.com.</p></details><details name="faq"><summary>Who can apply for US LIVE creator onboarding?</summary><p>Adults aged 18+ based in the US can discuss eligibility with us. Tell us if you already belong to another network. We confirm current TikTok criteria before onboarding.</p></details><details name="faq"><summary>Does Sparked take a cut of LIVE gifts?</summary><p>No. Sparked’s network cut is zero. Platform payout rules and deductions on TikTok or Kick.com are controlled by each respective network, and earnings are never guaranteed.</p></details><details name="faq"><summary>Does registering interest or contacting us sign me up?</summary><p>No. An email or WhatsApp conversation does not enroll you or bind you to commercial terms. Any API plan, US LIVE invitation, or commercial arrangement requires explicit acceptance under its applicable terms.</p></details></section>
 <section class="closing"><h2>Build live challenges with Sparked Live.</h2><a class="btn" href="{u('/api/')}">Explore Challenge API</a><a class="btn alt" href="mailto:{API_EMAIL}?subject=Sparked%20Live%20API%20Access">Request API access</a><a class="btn alt" href="{html.escape(wa())}" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a></section>"""
@@ -385,7 +394,79 @@ def api_body():
 <li><strong>Automated creator recaps:</strong> Summarizes challenge performance, peak moments, and audience participation for post-stream review.</li>
 <li><strong>Privacy-first authorization:</strong> Operates only on data explicitly authorized by creators or developers; disconnect or revoke API keys at any time.</li>
 </ul>
-<section class="closing"><h2>Ready to integrate Sparked Live?</h2><p>Contact our engineering team at <a href="mailto:{API_EMAIL}">{API_EMAIL}</a> or <a href="mailto:{EMAIL}">{EMAIL}</a> for sandbox credentials, technical architecture walkthroughs, or partner integrations.</p><a class="btn" href="mailto:{API_EMAIL}?subject=Sparked%20Live%20Challenge%20API%20Early%20Access">Request developer access</a><a class="btn alt" href="{u('/apply/')}">Creator LIVE onboarding</a></section>"""
+<section class="closing"><h2>Ready to integrate Sparked Live?</h2><p>Contact our engineering team at <a href="mailto:{API_EMAIL}">{API_EMAIL}</a> or <a href="mailto:{EMAIL}">{EMAIL}</a> for sandbox credentials, technical architecture walkthroughs, or partner integrations.</p><a class="btn" href="mailto:{API_EMAIL}?subject=Sparked%20Live%20Challenge%20API%20Early%20Access">Request developer access</a><a class="btn alt" href="{u('/creators/')}">Information for creators</a></section>"""
+
+
+def creators_body():
+    """Everything a US LIVE creator needs before deciding, on one page.
+
+    Facts here mirror recruitment/outreach-scripts.md in the private repo. Three
+    of them have been wrong on this site before, so keep them exact:
+      * leaving: free for the first 15 days, then by the network's agreement
+        (TikTok rule change of 2026-10-29) — never "leave any time";
+      * activity: 8 days / 20 hours a month, 60-minute sessions — not 7 / 15;
+      * money: 0% is Sparked's cut. TikTok takes its own share at conversion,
+        so never write that a creator receives 100% of what viewers spend.
+    Never state how much TikTok pays networks (confidential).
+    """
+    question = html.escape(wa("Hi Sparked Live, I am a creator and I have a question about joining."))
+    if LIVE:
+        badge = "US LIVE creator applications open"
+        intro = "Sparked Live Network is a US creator network for TikTok LIVE."
+        status = ""
+        account_card = "If a stream or account is flagged, we can file and escalate it through our network support channel and keep you updated. The outcome is TikTok’s decision."
+        join = f"""<ol class="steps"><li><strong>Apply on TikTok.</strong> Our application page links to TikTok’s official form. It takes about two minutes and needs no invitation code.</li><li><strong>We talk.</strong> A person reads every application. We discuss your content, your schedule and the support you want.</li><li><strong>You accept inside TikTok.</strong> If it is a fit, the invitation arrives in the TikTok app. Applying does not enroll you, and you can decline.</li></ol>
+<a class="btn" href="{u('/apply/')}#us-live">Apply to join</a><a class="btn alt" href="{u('/invitation-code/')}">See the application walkthrough</a>"""
+        key_help = " We can request one for you and help you set up once it is granted."
+        unban = """<details name="faq"><summary>Can you get my account unbanned?</summary><p>We can file and escalate a case through our network support channel and stay on it until there is an answer. We cannot promise an outcome, because that decision is TikTok’s.</p></details>"""
+        real = "Network invitations arrive through TikTok’s own system inside the app."
+    else:
+        badge = "US LIVE founding-creator interest"
+        intro = "Sparked Live Network is building a US creator network for TikTok LIVE."
+        status = '<div class="note">Our TikTok LIVE Backstage network application is in review. We are gathering interest while approval is pending, and we will tell you where it stands when you write to us.</div>'
+        account_card = "Talk through how to respond when a stream or account needs attention. Platform outcomes cannot be guaranteed."
+        join = f"""<p>Our network application is in review, so we are not sending invitations yet. Tell us you are interested and we will explain the next step once approval is confirmed.</p>
+<a class="btn" href="{question}" target="_blank" rel="noopener noreferrer">Register interest on WhatsApp</a><a class="btn alt" href="{u('/apply/')}">See the application routes</a>"""
+        key_help = ""
+        unban = ""
+        real = "Any network invitation would arrive through TikTok’s own system inside the app."
+    return f"""<section class="hero home-hero"><div><span class="badge">{badge}</span>
+<h1>Your LIVE.<br>Your next level.</h1><p class="lede">{intro} You keep your LIVE gifts. We bring practical coaching, help with your setup and a person to talk to.</p>
+<a class="btn" href="{u('/apply/')}">Apply to join</a><a class="btn alt" href="{question}" target="_blank" rel="noopener noreferrer">Ask a question on WhatsApp</a>
+<p class="fine">For creators aged 18 or older who live in the United States.</p></div>
+<aside class="coaching-panel"><p class="eyebrow">At a glance</p><h2>What joining means</h2><ul class="check"><li><strong>0% network cut</strong> of your LIVE gifts</li><li><strong>No joining fee</strong> and nothing to buy</li><li><strong>Coaching and setup help</strong> from a person</li><li><strong>No password, ever.</strong> We never ask for it</li></ul></aside></section>
+{status}
+<div class="note">Outside the US? This page covers the US LIVE network only. See <a href="{u('/international/')}">UK, Brazil and Mexico interest</a>. Shop has its <a href="{u('/shop/')}">own inquiry route</a>.</div>
+<h2 id="what-you-get">What you get</h2>
+<div class="grid pairs"><article class="card"><span class="eyebrow">01 / Your stream</span><h3>Coaching you can use</h3><p>Work on your opening, stream format, audience interaction and schedule. Build habits you can maintain.</p></article><article class="card"><span class="eyebrow">02 / Your setup</span><h3>Help with your setup</h3><p>Guidance on OBS Studio (Open Broadcaster Software), sound, lighting, overlays and streaming from a computer. TikTok controls access to features and stream keys.</p></article><article class="card"><span class="eyebrow">03 / Your matches</span><h3>Battles and collaborations</h3><p>Plan LIVE matches and collaborations with creators at your level, and how to prepare for them.</p></article><article class="card"><span class="eyebrow">04 / Your account</span><h3>Someone in your corner</h3><p>{account_card}</p></article></div>
+<h2 id="cost">What it costs</h2>
+<p>Nothing. Sparked takes 0% of your LIVE gifts and charges no joining fee. This is how the money moves:</p>
+<ol class="steps money-flow"><li><strong>You go LIVE and viewers send gifts.</strong></li><li><strong>Gifts convert to diamonds on your account.</strong> TikTok takes its own share at this step and pays you directly under its rewards rules.</li><li><strong>Sparked takes none of it.</strong> What reaches your account is yours.</li><li><strong>TikTok pays creator networks separately,</strong> from its own program, based on how the whole roster performs. It does not come out of your gifts.</li></ol>
+<p class="fine">Sparked’s network cut is zero. That is a statement about our side only: TikTok’s conversion, deductions and payout conditions still apply, and earnings are not guaranteed. Shop collaborations have separate terms.</p>
+<h2 id="what-we-ask">What we ask</h2>
+<ul class="check"><li>You are <strong>18 or older</strong> and live in the <strong>United States</strong>.</li><li>You are <strong>not in another TikTok LIVE creator network</strong>. If you are, tell us. We do not recruit creators away from their network.</li><li>You can <strong>go LIVE regularly</strong>. Plan on about 8 days a month, at least 60 minutes each time, about 20 hours in total.</li><li>You follow TikTok’s rules for LIVE.</li></ul>
+<p class="fine">TikTok sets the activity criteria for creator networks and can change them. We confirm the current ones with you before you accept an invitation. Just starting out? Tell us. We would rather plan a ramp with you than set a target you will miss.</p>
+<h2 id="how-to-join">How to join</h2>
+{join}
+<h2 id="leaving">Leaving a network</h2>
+<p>Know this before you join any network. Under TikTok’s current rules:</p>
+<ul class="check"><li><strong>First 15 days:</strong> you can leave on your own.</li><li><strong>After that:</strong> you ask the network to release you. The network has 7 days to answer, and you can ask once every 30 days.</li><li><strong>If a request is declined:</strong> you can ask TikTok to step in within 7 days if you have grounds, for example a network that breaks platform rules.</li></ul>
+<p class="fine">TikTok’s current rules and your agreement govern the process, and TikTok can change its rules. Ask us about any of this before you accept an invitation.</p>
+<h2 id="never">What we will never do</h2>
+<ul class="no"><li><strong>Ask for your password or a verification code.</strong> Not us, and not anyone working with us.</li><li><strong>Charge you.</strong> No joining fee, no subscription, no starter package.</li><li><strong>Promise unbans, reach, feature placement or earnings.</strong> Those depend on TikTok and on your stream.</li><li><strong>Pull you out of a network you already belong to.</strong></li></ul>
+<section class="founder"><p class="eyebrow">Meet the founder</p><h2>Built from the viewer’s side of LIVE.</h2><p>Derek Coleman founded Sparked after spending time on TikTok LIVE as a gifter. That perspective shapes our approach: understand why people stay, help creators find a repeatable format, and make support easy to reach.</p><a href="{TIKTOK_PROFILE}" target="_blank" rel="noopener noreferrer">Meet Sparked on TikTok ↗</a></section>
+<section aria-labelledby="faq-heading"><h2 id="faq-heading">Questions creators ask</h2>
+<details name="faq"><summary>Do you really take nothing from my gifts?</summary><p>Yes. Sparked’s network cut is zero. TikTok takes its own share when gifts convert to diamonds, before anything reaches you. That is TikTok, not us. This is not an earnings guarantee.</p></details>
+<details name="faq"><summary>What is the catch? Why is it free?</summary><p>TikTok pays creator networks separately, from its own program, based on how the whole roster performs, not out of your gifts. We do well only when our creators do. If anyone asks you for a cut of your diamonds or a joining fee in our name, it is not us.</p></details>
+<details name="faq"><summary>Does applying or messaging you sign me up?</summary><p>No. An application or a WhatsApp conversation does not enroll you. Network invitations are accepted inside TikTok, and you can decline.</p></details>
+<details name="faq"><summary>I am already in another network. Can I join?</summary><p>Not while you are with them. TikTok’s rules for networks do not allow recruiting creators away, and we do not do it. If that changes for you later, you are welcome to write to us.</p></details>
+{unban}
+<details name="faq"><summary>Can I go LIVE from a computer?</summary><p>Many creators do, using OBS Studio (Open Broadcaster Software). You need a stream key, the code that lets a computer broadcast to TikTok, and TikTok decides who gets one.{key_help}</p></details>
+<details name="faq"><summary>I stream in a language other than English. Can I apply?</summary><p>Yes, if you live in the United States. Tell us which language you stream in when you apply.</p></details>
+<details name="faq"><summary>How do I know a message is really from Sparked?</summary><p>{real} Our WhatsApp is {PHONE} and our TikTok account is <a href="{TIKTOK_PROFILE}" target="_blank" rel="noopener noreferrer">@sparkedlive</a>. Nobody from Sparked will ask you for a password, a verification code or money. If a message looks wrong, <a href="{question}" target="_blank" rel="noopener noreferrer">ask us directly</a>.</p></details></section>
+<h2 id="glossary">Words you will hear</h2>
+<div class="grid"><article class="card"><h3>Gifts and diamonds</h3><p>Viewers send gifts during your LIVE. Gifts convert to diamonds on your account, and TikTok pays you for diamonds under its rewards rules.</p></article><article class="card"><h3>LIVE match (battle)</h3><p>A head-to-head LIVE with another creator, side by side, where viewers send gifts to decide the winner. Some creators call it a PK (player knockout) battle.</p></article><article class="card"><h3>Creator network</h3><p>A company that supports LIVE creators under TikTok’s Creator Network program. Many people say “agency”.</p></article><article class="card"><h3>OBS Studio</h3><p>Open Broadcaster Software: the free program most creators use to stream from a computer, with overlays and alerts.</p></article><article class="card"><h3>Stream key</h3><p>A code from TikTok that lets a computer broadcast to your account. TikTok decides who gets one.</p></article><article class="card"><h3>Valid LIVE day</h3><p>A day when you were LIVE for at least 60 minutes in one session. Shorter sessions do not count as a valid day.</p></article></div>
+<section class="closing"><h2>Questions first? Ask a person.</h2><a class="btn" href="{u('/apply/')}">Apply to join</a><a class="btn alt" href="{question}" target="_blank" rel="noopener noreferrer">Message Sparked on WhatsApp</a></section>"""
 
 
 def apply_body():
@@ -922,6 +1003,11 @@ def main():
              "working ancillary with TikTok and Kick.com so creators and developers can "
              "launch, score, and manage live challenges.",
              index_body()),
+        page("creators", "For Creators — Sparked Live Network",
+             "What Sparked Live Network offers US TikTok LIVE creators: 0% network cut, "
+             "no joining fee, coaching and setup help. What we ask, how to join and how "
+             "leaving a network works.",
+             creators_body()),
         page("api", "Challenge Management API — Sparked Live",
              "Explore the Sparked Live Challenge Management REST API, webhooks, and AI "
              "scoring workflows built to work alongside TikTok and Kick.com.",
@@ -965,9 +1051,10 @@ def main():
         "<meta name=color-scheme content='light dark'>"
         "<title>Not found — Sparked Live</title><style>%s</style></head>"
         "<body><main class=wrap><h1>That page doesn't exist</h1>"
-        "<p class=lede>Try the <a href='%s'>home page</a>, "
-        "<a href='%s'>Challenge API</a>, or <a href='%s'>apply to join</a>.</p></main></body></html>"
-        % (CSS, u("/"), u("/api/"), u("/apply/")),
+        "<p class=lede>Try the <a href='%s'>home page</a>, the "
+        "<a href='%s'>creator page</a>, the <a href='%s'>Challenge API</a>, "
+        "or <a href='%s'>apply to join</a>.</p></main></body></html>"
+        % (CSS, u("/"), u("/creators/"), u("/api/"), u("/apply/")),
         encoding="utf-8")
 
     (OUT / "api" / "openapi.json").write_text(

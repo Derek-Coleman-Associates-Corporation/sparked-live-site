@@ -112,6 +112,7 @@ h1{font-size:clamp(2.2rem,5.4vw,4.2rem);max-width:17ch;letter-spacing:-.045em;li
 .hero .lede{max-width:47em;margin-top:22px}
 .home-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:44px;align-items:center}
 .home-hero h1{max-width:13ch}
+.home-hero>*,.grid>*{min-width:0}
 .home-hero .lede{font-size:1.1rem}
 .coaching-panel{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--accent);border-radius:14px;padding:26px}
 .coaching-panel h2{margin:12px 0 20px;font-size:1.6rem;line-height:1.3}
@@ -141,6 +142,12 @@ h1{font-size:clamp(2.2rem,5.4vw,4.2rem);max-width:17ch;letter-spacing:-.045em;li
 .message-review{border:1px solid var(--accent2);padding:18px;border-radius:10px;margin-top:24px;background:var(--bg)}
 .message-review h3{margin-top:0}.message-review textarea{font-size:.9rem}
 .country-nav{margin-top:38px;font-size:.87rem}
+.creator-callout{border-left-color:var(--accent);color:var(--fg);font-size:1rem}
+.creator-callout a{font-weight:700;white-space:nowrap}
+.coaching-panel ul.check{margin:0}.coaching-panel ul.check li:last-child{border:0}
+.money-flow{max-width:760px}
+.grid.pairs{grid-template-columns:repeat(2,1fr)}
+@media(max-width:640px){.grid.pairs{grid-template-columns:1fr}}
 .code-block{margin:18px 0 0}
 .code-block figcaption{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .code-block pre{color-scheme:dark;margin:0;padding:16px 18px;border-radius:10px;background:#0d1116;color:#e9eef4;accent-color:#55dbe0;border:1px solid #252d36;overflow-x:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;tab-size:2}
@@ -178,7 +185,7 @@ main{overflow-wrap:anywhere}section[id],h2[id]{scroll-margin-top:120px}
 </style></head><body>
 <a class="skip-link" href="#main">Ir al contenido</a>
 <header class="site"><div class="wrap"><a class="brand" href="/">Sparked <span>Live</span><small>AI SOCIAL PLATFORM</small></a>
-<nav aria-label="Inicio"><a href="/api/">API de Retos</a><a href="/apply/">Participar</a><a href="/shop/">Shop</a><a href="/international/">Internacional</a><a href="/managers/">Trabaja con nosotros</a><a class="nav-contact" href="https://wa.me/13053179940?text=%C2%A1Hola%2C+Sparked+Live%21+Me+gustar%C3%ADa+registrar+mi+inter%C3%A9s+en+la+expansi%C3%B3n+a+M%C3%A9xico." target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a class="nav-contact" href="https://www.tiktok.com/@sparkedlive" target="_blank" rel="noopener noreferrer" aria-label="TikTok @sparkedlive">TikTok ↗</a></nav></div></header>
+<nav aria-label="Inicio"><a href="/creators/">Creadores</a><a href="/api/">API de Retos</a><a href="/apply/">Participar</a><a href="/shop/">Shop</a><a href="/international/">Internacional</a><a href="/managers/">Trabaja con nosotros</a><a class="nav-contact" href="https://wa.me/13053179940?text=%C2%A1Hola%2C+Sparked+Live%21+Me+gustar%C3%ADa+registrar+mi+inter%C3%A9s+en+la+expansi%C3%B3n+a+M%C3%A9xico." target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a class="nav-contact" href="https://www.tiktok.com/@sparkedlive" target="_blank" rel="noopener noreferrer" aria-label="TikTok @sparkedlive">TikTok ↗</a></nav></div></header>
 <main id="main" class="wrap"><section class="hero"><p class="eyebrow">Sparked Live / México</p><span class="badge">Recibimos expresiones de interés</span><h1>Tu siguiente paso como creador.</h1><p class="lede">Creadores, managers y reclutadores en México: queremos conocerlos. Cuéntanos si te interesa LIVE, Shop o ambos programas.</p><a class="btn" href="#interest">Conversemos</a></section>
 <aside class="note"><strong>Planeando nuestra expansión.</strong> Sparked está explorando oportunidades en el Reino Unido, Brasil y México. Nuestra operación de LIVE en EE. UU. no implica aprobación en estos mercados. La participación regional en LIVE y Shop debe confirmarse por separado antes de incorporar creadores. Registrar tu interés no garantiza lanzamiento, aceptación, trabajo ni ingresos.</aside>
 <div class="grid program-grid"><article class="card"><h2>Para creadores de LIVE</h2><p>¿Buscas orientación para transmitir, construir comunidad, configurar tu equipo o colaborar con otros creadores? Cuéntanos tu experiencia en LIVE y qué apoyo necesitas.</p></article><article class="card"><h2>Para creadores de Shop</h2><p>¿Te interesan los videos de productos, las ventas en vivo o las colaboraciones de afiliados? Cuéntanos tu nicho y experiencia. Shop es un programa separado de los regalos de LIVE, con sus propios requisitos y condiciones comerciales.</p></article><article class="card"><h2>Ayuda a formar el equipo local</h2><p>Queremos conversar con managers y reclutadores locales con experiencia, conocimiento del mercado y relaciones con creadores. Comparte una propuesta de alcance y tarifa. Todo trabajo remunerado requiere un acuerdo separado por escrito.</p></article></div><h2>Qué sigue</h2><ol class="steps"><li>Cuéntanos tu país, programa de interés y experiencia.</li><li>Conversamos sobre tu perfil y el estado actual de la oportunidad local.</li><li>Si surge una oportunidad adecuada, explicamos los requisitos y las condiciones por escrito antes de que decidas.</li></ol>
@@ -199,7 +206,7 @@ main{overflow-wrap:anywhere}section[id],h2[id]{scroll-margin-top:120px}
 <p>¿Prefieres escribir tu propio mensaje? <a href="https://wa.me/13053179940?text=%C2%A1Hola%2C+Sparked+Live%21+Me+gustar%C3%ADa+registrar+mi+inter%C3%A9s+en+la+expansi%C3%B3n+a+M%C3%A9xico." rel="noopener noreferrer" target="_blank">Habla con Sparked por WhatsApp</a> · <a href="https://www.tiktok.com/@sparkedlive" rel="noopener noreferrer" target="_blank">TikTok @sparkedlive ↗</a></p>
 </section><script src="/assets/interest.js" defer></script>
 <nav class="country-nav" aria-label="Markets"><a href="/international/">International / Internacional</a> · <a href="/uk/">UK — English</a> · <a href="/brazil/">Brasil — Português</a> · <a href="/mexico/">México — Español</a></nav></main>
-<footer class="site"><div class="wrap"><div class="fnav"><a href="/">Inicio</a><a href="/api/">API de Retos</a><a href="/apply/">Participar</a><a href="/international/">Internacional</a><a href="/managers/">Trabaja con nosotros</a><a href="/privacy/">Privacidad (inglés)</a><a href="/terms/">Términos (inglés)</a></div>
+<footer class="site"><div class="wrap"><div class="fnav"><a href="/">Inicio</a><a href="/creators/">Creadores</a><a href="/api/">API de Retos</a><a href="/apply/">Participar</a><a href="/international/">Internacional</a><a href="/managers/">Trabaja con nosotros</a><a href="/privacy/">Privacidad (inglés)</a><a href="/terms/">Términos (inglés)</a></div>
 <p><a href="mailto:derek@sparkedlive.com">derek@sparkedlive.com</a> · <a href="mailto:api@sparkedlive.com">api@sparkedlive.com</a> · <a href="https://wa.me/13053179940?text=%C2%A1Hola%2C+Sparked+Live%21+Me+gustar%C3%ADa+registrar+mi+inter%C3%A9s+en+la+expansi%C3%B3n+a+M%C3%A9xico." target="_blank" rel="noopener noreferrer">WhatsApp +1 305-317-9940</a> · <a href="https://www.tiktok.com/@sparkedlive" target="_blank" rel="noopener noreferrer">TikTok @sparkedlive</a></p>
 <p>&copy; 2026 Derek Coleman &amp; Associates Inc., trading as Sparked Live Network · 1800 JFK Blvd, Suite 300, PMB 92814, Philadelphia, PA 19103</p><p>Sparked está explorando este mercado y no afirma tener una red local de TikTok LIVE ni una agencia de Shop aprobada. TikTok es una marca de su respectivo titular.</p><p>Reino Unido, Brasil y México: solo expresiones de interés. Las aprobaciones de LIVE y Shop son independientes.</p>
 </div></footer></body></html>

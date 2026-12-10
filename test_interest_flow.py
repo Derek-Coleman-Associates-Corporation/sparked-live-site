@@ -1,11 +1,12 @@
 """Regression checks for market boundaries, working routes and contact safety."""
 import json
+import re
 import unittest
 from html.parser import HTMLParser
 from urllib.parse import urlparse, unquote
 from test_launch_gating import build, HERE
 
-SLUGS = ['', 'api', 'apply', 'managers', 'invitation-code', 'privacy', 'terms',
+SLUGS = ['', 'creators', 'api', 'apply', 'managers', 'invitation-code', 'privacy', 'terms',
          'international', 'shop', 'uk', 'brazil', 'mexico']
 PAGES = [(slug + '/' if slug else '') + 'index.html' for slug in SLUGS]
 STATIC_JSON = ['api/openapi.json']
@@ -28,7 +29,7 @@ class InterestFlow(unittest.TestCase):
                              BACKSTAGE_APPROVAL='test approval', APPLY_LINK='')
 
     def test_us_application_and_international_boundaries(self):
-        self.assertEqual(len(self.pages), 12)
+        self.assertEqual(len(self.pages), 13)
         home = self.pages['index.html']
         self.assertIn('href="/api/">Explore Challenge API', home)
         self.assertIn('href="/apply/">Apply to join', home)
@@ -40,6 +41,30 @@ class InterestFlow(unittest.TestCase):
             source = self.pages[market + '/index.html']
             self.assertNotIn('operating as a TikTok LIVE Creator Network partner', source)
             self.assertNotIn('https://www.tiktok.com/t/ZTAynpxHM/', source)
+
+    def test_creator_page_is_reachable_and_states_the_facts(self):
+        for name, source in self.pages.items():
+            self.assertIn('href="/creators/"', source, name)
+        home = self.pages['index.html']
+        self.assertIn('Are you a LIVE creator?', home)
+        creators = self.pages['creators/index.html']
+        self.assertIn('href="/apply/">Apply to join', creators)
+        self.assertIn('0% network cut', creators)
+        self.assertIn('No joining fee', creators)
+        # The three facts this site has had wrong before (see creators_body).
+        self.assertIn('First 15 days:', creators)
+        self.assertIn('about 8 days a month', creators)
+        self.assertIn('about 20 hours in total', creators)
+        self.assertIn('TikTok takes its own share', creators)
+        lowered = creators.lower()
+        for stale in ['any time', '7+ valid', '15+ total', '100% of your diamonds',
+                      'guaranteed unban', 'incentive pool']:
+            self.assertNotIn(stale, lowered)
+        # The US TikTok application link stays on /apply/ only.
+        self.assertNotIn('https://www.tiktok.com/t/ZTAynpxHM/', creators)
+        # No percentage but Sparked's own 0%: what TikTok pays networks is confidential.
+        body = creators.split('<main', 1)[1].split('</main>', 1)[0]
+        self.assertEqual(set(re.findall(r'(\d+)\s?%(?![0-9A-Fa-f]{2})', body)), {'0'})
 
     def test_localized_private_drafts_and_contact_destination(self):
         for slug, lang, country in [('uk', 'en', 'UK'), ('brazil', 'pt-BR', 'BR'), ('mexico', 'es-MX', 'MX')]:
