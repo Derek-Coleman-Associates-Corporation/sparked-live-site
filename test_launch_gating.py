@@ -24,6 +24,11 @@ IN_REVIEW = "network application is in review"
 PAGES = ["index.html", "creators/index.html", "api/index.html", "apply/index.html",
          "managers/index.html", "privacy/index.html", "terms/index.html"]
 
+# The Challenge Management API is in design; both modes must say so (see
+# test_interest_flow.py for the wording that must not come back).
+API_IN_DESIGN = "Challenge Management API is in design"
+API_NOT_AVAILABLE = "not yet available"
+
 # What the creator page may only say once the network is approved.
 CREATORS_OPEN = "US LIVE creator applications open"
 CREATORS_NETWORK = "is a US creator network for TikTok LIVE"
@@ -73,6 +78,11 @@ def main():
         ok &= check(f"{page}: no partnership claim", PARTNER_CLAIM not in html)
     ok &= check("index: discloses the application is in review",
                 IN_REVIEW in pages["index.html"])
+    ok &= check("index: says the Challenge API is in design",
+                API_IN_DESIGN in pages["index.html"])
+    for page in ("index.html", "api/index.html"):
+        ok &= check(f"{page}: says the API is not yet available",
+                    API_NOT_AVAILABLE in pages[page])
     creators = pages["creators/index.html"]
     ok &= check("creators: discloses the application is in review", IN_REVIEW in creators)
     for claim in (CREATORS_OPEN, CREATORS_NETWORK, CREATORS_CHANNEL, CREATORS_KEYS,
@@ -96,6 +106,9 @@ def main():
     ok &= check("index: partnership claim present",
                 PARTNER_CLAIM in pages["index.html"])
     ok &= check("index: disclaimer removed", DISCLAIMER not in pages["index.html"])
+    for page in ("index.html", "api/index.html"):
+        ok &= check(f"{page}: approval does not make the API available",
+                    API_NOT_AVAILABLE in pages[page])
     creators = pages["creators/index.html"]
     ok &= check("creators: applications open", CREATORS_OPEN in creators)
     ok &= check("creators: no in-review note", IN_REVIEW not in creators)

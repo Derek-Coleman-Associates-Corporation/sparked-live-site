@@ -1,12 +1,13 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Sparked Live Challenge Management API",
-    "version": "1.0.0",
-    "summary": "AI-powered challenge orchestration API working ancillary with TikTok and Kick.com.",
-    "description": "Sparked Live (operated by Derek Coleman & Associates Inc.) provides an independent REST and Webhook API for creating, managing, verifying, and scoring live social media creator challenges alongside TikTok and Kick.com. Sparked Live is not affiliated with, endorsed by, or sponsored by Kick.com.",
+    "title": "Sparked Live Challenge Management API (design draft)",
+    "version": "0.1.0-draft",
+    "summary": "Design draft of a planned challenge orchestration API. Not yet available.",
+    "description": "DESIGN DRAFT. Sparked Live (operated by Derek Coleman & Associates Inc.) is designing an independent REST and Webhook API for creating, managing, verifying, and scoring live creator challenges on networks such as TikTok and Kick.com. The API is not yet available: the server listed below does not exist yet, no API keys are issued, and Sparked Live has no integration with TikTok or Kick.com. Paths and schemas may change. This API is not a TikTok or Kick.com product and neither company has reviewed or approved it. Sparked Live is not affiliated with, endorsed by, or sponsored by Kick.com.",
+    "x-status": "design-draft",
     "contact": {
-      "name": "Sparked Live Engineering",
+      "name": "Sparked Live",
       "email": "api@sparkedlive.com",
       "url": "https://sparkedlive.com/api/"
     }
@@ -14,7 +15,7 @@
   "servers": [
     {
       "url": "https://api.sparkedlive.com/v1",
-      "description": "Sparked Live Challenge API v1"
+      "description": "Planned base URL. Not live: this host does not resolve yet."
     }
   ],
   "security": [
